@@ -990,6 +990,12 @@
     <button class="nav-btn" onclick="switchView('view_8_bermaui', this)">
       <span>🏛️ طريقة برماوي</span>
     </button>
+    <button class="nav-btn" onclick="switchView('view_9_smart_indicators', this)">
+      <span>🧠 المؤشرات الذكية</span>
+    </button>
+    <a class="nav-btn" href="prime.html">
+      <span>🏆 برايم</span>
+    </a>
   </div>
 </nav>
 
@@ -1354,6 +1360,40 @@
           <div class="honesty-footnote" id="berm-honesty-footnote">
             مستخرجة من طريقة البرماوي العلنية بعد تدقيق 28 نوفمبر 2026: أرقام السوق والاتجاه موثقة، وأرقام أدائه الشخصية غير معتمدة هنا.
           </div>
+        </div>
+      </div>
+    </div>
+    <div id="view_9_smart_indicators" class="view-panel" style="display:none;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🧠 المؤشرات الذكية — لقطة مُدققة</h2>
+          <span class="badge badge-red">🔴 تنبيه — لقطة 17 نوفمبر 2026: الصفحة الأصلية توقفت عن التحديث اليومي</span>
+        </div>
+        <p style="color:var(--muted); margin-bottom: 20px; line-height: 1.7;">
+          دي مش إشارات حية — دي لقطة نظام «متابعة محفظتي اليومية» (مؤشرات تامر زكي على ثاندر X) زي ما اتنشرت يوم
+          <strong style="color:var(--text);">17 نوفمبر 2026</strong>، بعد تدقيق مستقل بتاريخ 29 نوفمبر 2026:
+          كل سهم معروض بحالة إشارته ومستوياته زي ما اتنشرت، وحالة المستويات دلوقتي محسوبة من أحدث أسعار،
+          والإحصاءات المُدققة مكتوبة بصراحة — واللي مش متدقق مكتوب عليه «بيانات غير كافية».
+          كل الأرقام هنا <strong style="color:var(--text);">نسب مئوية بس</strong> — مفيش قيم بالجنيه ولا كميات.
+          <br>
+          <strong style="color:var(--status-yellow);">⚠️ المستويات تاريخية: راجعها على الشارت قبل أي قرار. تحليل للمساعدة مش نصيحة مالية مضمونة.</strong>
+        </p>
+
+        <!-- Market regime (rendered from data/signals.json) -->
+        <div id="si-market" style="margin-bottom:24px;"></div>
+
+        <!-- Validated benchmark (rendered from data/signals.json) -->
+        <div id="si-benchmark" style="margin-bottom:24px;"></div>
+
+        <h3 style="font-size:17.5px; font-weight:800; margin:0 0 14px 0;">💼 الأسهم مرتبة بالوزن — حالة الإشارة والمستويات (لقطة 17 نوفمبر 2026)</h3>
+        <div id="si-stocks" style="display:grid; grid-template-columns:1fr; gap:16px; margin-bottom:24px;"></div>
+
+        <h3 style="font-size:17.5px; font-weight:800; margin:0 0 14px 0;">🛒 فرص شراء من اللقطة — الهندسة مُدققة (العائد للمخاطرة)</h3>
+        <div id="si-buys" style="display:grid; grid-template-columns:1fr; gap:16px;"></div>
+
+        <div style="font-size:13px; color:var(--muted); margin-top:20px; line-height:1.7;">
+          مصدر البيانات: <code>data/signals.json</code> — بيتولّد بـ <code>scripts/generate_signals.py</code> من أوزان المحفظة الحالية واللقطة المُدققة (التفاصيل في <code>docs/smart-indicators.md</code>).
+          تقرير التدقيق الكامل: <code>TASK3-AUDIT-REPORT-2026-11-29.md</code>.
         </div>
       </div>
     </div>
@@ -1953,6 +1993,169 @@
 
   // Initialize
   document.addEventListener('DOMContentLoaded', loadData);
+</script>
+<script>
+  // ===== Smart Indicators view (Task 3 audit) — renders data/signals.json (percentages only) =====
+  function siEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function siNum(x) { return String(x).replace('-', '−'); }
+  function siColourBadge(colour, extra) {
+    if (!colour) return '<span class="badge">⚪ غير مذكور</span>';
+    const map = { 'أخضر': ['badge-green', '🟢 أخضر'], 'أحمر': ['badge-red', '🔴 أحمر'], 'أصفر': ['badge-yellow', '🟡 أصفر'] };
+    const m = map[colour] || ['', '⚪ ' + colour];
+    return '<span class="badge ' + m[0] + '">' + m[1] + (extra ? ' — ' + siEsc(extra) : '') + '</span>';
+  }
+  function siTf(label, state) {
+    if (!state) return '<span class="badge">' + label + ': بيانات غير كافية</span>';
+    let cls = '';
+    if (state.indexOf('أخضر') === 0) cls = 'badge-green';
+    else if (state.indexOf('أحمر') === 0) cls = 'badge-red';
+    else if (state.indexOf('أصفر') === 0) cls = 'badge-yellow';
+    return '<span class="badge ' + cls + '">' + label + ': ' + siEsc(state) + '</span>';
+  }
+  function siStatusBadge(status) {
+    if (!status) return '';
+    if (status.indexOf('وقف الطوارئ') !== -1 || status.indexOf('مستوى الخروج') !== -1)
+      return '<span class="badge badge-red">🔴 أحمر — ' + siEsc(status) + '</span>';
+    if (status.indexOf('منطقة البيع') !== -1)
+      return '<span class="badge badge-yellow">🟡 أصفر — ' + siEsc(status) + '</span>';
+    if (status.indexOf('سليمة') !== -1)
+      return '<span class="badge badge-green">🟢 أخضر — ' + siEsc(status) + '</span>';
+    return '<span class="badge">⚪ ' + siEsc(status) + '</span>';
+  }
+  function siChip(text) {
+    return '<span class="badge" style="font-size:13px;">' + siEsc(text) + '</span>';
+  }
+  function siLevelsRow(snap) {
+    const parts = [];
+    if (snap.exit_level != null) parts.push(siChip('خروج (إقفال 4 ساعات تحت): ' + siNum(snap.exit_level)));
+    if (snap.emergency_stop != null) parts.push(siChip('وقف طوارئ: ' + siNum(snap.emergency_stop)));
+    else parts.push('<span class="badge badge-yellow">🟡 أصفر — وقف طوارئ: غير مذكور في الصفحة</span>');
+    if (snap.sell_zone) parts.push(siChip('منطقة بيع: ' + siNum(snap.sell_zone[0]) + ' – ' + siNum(snap.sell_zone[1])));
+    if (snap.tp1 != null) parts.push(siChip('هدف 1: ' + siNum(snap.tp1)));
+    if (snap.tp2 != null) parts.push(siChip('هدف 2: ' + siNum(snap.tp2)));
+    return parts.join(' ');
+  }
+  function renderSmartIndicators(S) {
+    const meta = S.meta || {}, rg = S.regime || {}, bm = S.validated_benchmark || {};
+    // --- Market regime card ---
+    let th = '';
+    (rg.thresholds || []).forEach(t => {
+      th += '<div style="margin-top:8px;">' + siChip('عند ' + siNum(t.level_bn) + ' مليار ← ' + t.action) +
+            ' <span class="badge badge-yellow">🟡 أصفر — غير مُعايَرة إحصائيًا</span></div>';
+    });
+    document.getElementById('si-market').innerHTML =
+      '<div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:18px;">' +
+      '<h3 style="font-size:17.5px; font-weight:800; margin:0 0 12px 0;">🌡️ حالة السوق — نظام تدفقات المؤسسات (بيانات سوق من سيجما كابيتال)</h3>' +
+      '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+      '<span class="badge badge-yellow">🟡 أصفر — الحالة: ' + siEsc(rg.state_label || '') + ' (لقطة ' + siEsc(rg.as_of || '') + ')</span>' +
+      siChip(rg.ten_day_sum_label + ': ' + siNum(rg.ten_day_sum_bn) + ' مليار') + '</div>' +
+      '<div style="display:flex; flex-wrap:wrap; gap:8px;">' +
+      siChip('الكاش المستهدف حسب النظام: ' + siNum(rg.cash_target_pct) + '%') +
+      siChip('الكاش الحالي: ' + siNum(rg.cash_current_pct) + '%') +
+      '<span class="badge badge-red">🔴 أحمر — الكاش الحالي أقل من المستهدف بكتير: الشراء الجديد مش مموّل إلا بعد بيع فعلي</span></div>' +
+      th +
+      '<div style="font-size:13.5px; color:var(--muted); margin-top:12px; line-height:1.7;">' + siEsc(rg.second_batch_rule || '') + '<br>' + siEsc(rg.note || '') + '</div></div>';
+    // --- Validated benchmark card ---
+    document.getElementById('si-benchmark').innerHTML =
+      '<div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:18px;">' +
+      '<h3 style="font-size:17.5px; font-weight:800; margin:0 0 12px 0;">📏 المعيار المُدقق — سجلك الحقيقي على ثاندر X</h3>' +
+      '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+      siChip('صفقات مغلقة: ' + siNum(bm.completed_trades)) +
+      siChip('نسبة النجاح: ' + siNum(bm.win_rate_pct) + '%') +
+      siChip('معامل الربح: ' + siNum(bm.profit_factor)) +
+      siChip('التوقع: +' + siNum(bm.expectancy_r) + 'R') +
+      siChip('العائد للمخاطرة المحقق: ' + siNum(bm.reward_risk)) + '</div>' +
+      '<div style="font-size:13.5px; color:var(--muted); line-height:1.7;">' + siEsc(bm.source || '') + '</div>' +
+      '<div style="margin-top:8px;"><span class="badge badge-yellow">🟡 أصفر — تنبيه: ' + siEsc(bm.note || '') + '</span></div></div>';
+    // --- Per-stock cards ---
+    let stocksHtml = '';
+    (S.stocks || []).forEach(s => {
+      let nm = s.company_name || s.symbol;
+      if (nm.endsWith(s.symbol)) nm = nm.slice(0, nm.length - s.symbol.length).trim();
+      const pnl = (s.pnl_pct == null) ? '' :
+        (s.pnl_pct >= 0
+          ? ' <span class="badge badge-green">🟢 أخضر — ربح +' + siNum(s.pnl_pct) + '%</span>'
+          : ' <span class="badge badge-red">🔴 أحمر — خسارة ' + siNum(s.pnl_pct) + '%</span>');
+      let body = '';
+      if (s.covered_by_page && s.snapshot) {
+        const sn = s.snapshot;
+        let colourRow = 'لون الصفحة: ' + siColourBadge(sn.colour_page);
+        if (sn.colour_rule && sn.colour_rule !== sn.colour_page)
+          colourRow += ' &nbsp; لون القواعد: ' + siColourBadge(sn.colour_rule) +
+                       ' <span class="badge badge-red">🔴 أحمر — اللون المنشور مخالف لقواعد الصفحة نفسها</span>';
+        const actionHtml = s.no_recommendations
+          ? '<div style="margin-bottom:10px;"><span class="badge badge-red">🚫 ' + siEsc(s.no_recommendations_label || 'لا توصيات بأمر الدكتور') + '</span> <span style="font-size:13.5px; color:var(--muted);">' + siEsc(s.no_recommendations_reason || '') + ' — الحالة والمستويات معروضة للقياس بس، من غير أي توصية.</span></div>'
+          : '<div style="font-size:14.5px; margin-bottom:10px;"><strong>الإجراء المنشور:</strong> ' + siEsc(sn.action || '') + '</div>';
+        body =
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' + colourRow + '</div>' +
+          actionHtml +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+            siTf('الساعة', sn.state_1h) + ' ' + siTf('4 ساعات', sn.state_4h) + ' ' + siTf('يومي', sn.state_1d) + '</div>' +
+          '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' + siLevelsRow(sn) + '</div>' +
+          '<div style="margin-bottom:10px;">حالة المستويات بأحدث سعر: ' + siStatusBadge(s.levels_status) + '</div>' +
+          '<div style="font-size:13.5px; color:var(--muted); line-height:1.7; margin-bottom:8px;">📝 ملحوظة التدقيق: ' + siEsc(sn.audit_note || '') + '</div>';
+      } else {
+        body =
+          (s.no_recommendations ? '<div style="margin-bottom:10px;"><span class="badge badge-red">🚫 ' + siEsc(s.no_recommendations_label || 'لا توصيات بأمر الدكتور') + '</span> <span style="font-size:13.5px; color:var(--muted);">' + siEsc(s.no_recommendations_reason || '') + '</span></div>' : '') +
+          '<div style="margin-bottom:10px;"><span class="badge">⚪ غير مُغطى — الصفحة الأصلية لم تنشر حالة ولا مستويات لهذا السهم</span></div>' +
+          '<div style="margin-bottom:10px;">حالة المستويات: ' + siStatusBadge(s.levels_status) + '</div>';
+      }
+      body += '<div style="font-size:13.5px; color:var(--muted);">📊 إحصاءات مُدققة لهذا السهم: ' + siEsc((s.stats && s.stats.label) || 'بيانات غير كافية') + '</div>';
+      stocksHtml +=
+        '<div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:16px;">' +
+        '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+        '<div><span style="font-size:18px; font-weight:900;">' + siEsc(s.symbol) + '</span>' +
+        ' <span style="color:var(--muted); font-size:13.5px;">' + siEsc(nm) + '</span></div>' +
+        '<div>' + siChip('الوزن: ' + siNum(s.weight_pct) + '%') + pnl + '</div></div>' + body + '</div>';
+    });
+    document.getElementById('si-stocks').innerHTML = stocksHtml;
+    // --- Buy candidates ---
+    let buysHtml = '';
+    (S.buy_candidates || []).forEach(b => {
+      if (b.no_recommendations) {
+        buysHtml +=
+          '<div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:16px;">' +
+          '<span style="font-size:18px; font-weight:900;">' + siEsc(b.symbol) + '</span>' +
+          ' <span style="color:var(--muted); font-size:13.5px;">' + siEsc(b.company_name) + '</span>' +
+          ' <span class="badge badge-red">🚫 ' + siEsc(b.no_recommendations_label || 'لا توصيات بأمر الدكتور') + '</span>' +
+          '<div style="font-size:13.5px; color:var(--muted); margin-top:8px;">' + siEsc(b.no_recommendations_reason || '') + '</div></div>';
+        return;
+      }
+      const weak = b.rr_tp1_batch1 < 1.5;
+      buysHtml +=
+        '<div style="background:var(--surface-card); border:1px solid var(--border); border-radius:14px; padding:16px;">' +
+        '<div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:12px;">' +
+        '<div><span style="font-size:18px; font-weight:900;">' + siEsc(b.symbol) + '</span>' +
+        ' <span style="color:var(--muted); font-size:13.5px;">' + siEsc(b.company_name) + '</span></div>' +
+        (weak ? '<span class="badge badge-red">🔴 أحمر — هندسة ضعيفة: العائد للمخاطرة للهدف الأول أقل من حد 1.5</span>'
+              : '<span class="badge badge-green">🟢 أخضر — الهندسة مقبولة</span>') + '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+          siChip('دخول: ' + siNum(b.entry_zone[0]) + ' ثم ' + siNum(b.entry_zone[1])) +
+          siChip('تنبيه إقفال تحت: ' + siNum(b.alert_level)) +
+          siChip('وقف خسارة: ' + siNum(b.stop)) +
+          siChip('هدف 1: ' + siNum(b.tp1)) + siChip('هدف 2: ' + siNum(b.tp2)) + '</div>' +
+        '<div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">' +
+          siChip('عائد/مخاطرة للهدف الأول — دفعة أولى: ' + siNum(b.rr_tp1_batch1)) +
+          siChip('بعد الدفعتين: ' + siNum(b.rr_tp1_blended)) +
+          siChip('للهدف التاني بعد الدفعتين: ' + siNum(b.rr_tp2_blended)) + '</div>' +
+        '<div style="font-size:13.5px; color:var(--muted); line-height:1.7;">📝 ملحوظة التدقيق: ' + siEsc(b.audit_note || '') + '</div></div>';
+    });
+    document.getElementById('si-buys').innerHTML = buysHtml;
+  }
+  async function loadSignals() {
+    try {
+      const resp = await fetch('data/signals.json?v=' + Date.now());
+      if (resp.ok) { renderSmartIndicators(await resp.json()); return; }
+      throw new Error('signals.json not ok');
+    } catch (e) {
+      console.warn('Could not load data/signals.json for the Smart Indicators view', e);
+      const m = document.getElementById('si-market');
+      if (m) m.innerHTML = '<span class="badge badge-yellow">🟡 أصفر — تعذّر تحميل data/signals.json: شغّل scripts/generate_signals.py</span>';
+    }
+  }
+  document.addEventListener('DOMContentLoaded', loadSignals);
 </script>
 </body>
 </html>
