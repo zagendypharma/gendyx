@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>محتويات برايم — Prime Research | السجلّ المُقاس والحكم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  @font-face {
+    font-family: 'Cairo';
+    font-style: normal;
+    font-weight: 400 900;
+    src: local('Cairo'), local('Cairo Regular'), local('Cairo-Regular');
+  }
+  :root {
+    --bg: #070D1A;
+    --surface: rgba(17, 24, 39, 0.94);
+    --surface-glass: rgba(17, 24, 39, 0.85);
+    --surface-card: #111B2E;
+    --surface-hover: #1E2D48;
+    --border: #26354D;
+    --border-light: #334460;
+    --text: #F1F5F9;
+    --muted: #94A3B8;
+    --nav-gradient: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%);
+    --nav-accent: #38BDF8;
+    /* Strict Traffic-Light Status Palette (Owner's binding rule: Green / Red / Yellow) */
+    --status-green: #34D399; /* مناسب */
+    --status-green-bg: rgba(52, 211, 153, 0.14);
+    --status-green-border: rgba(52, 211, 153, 0.45);
+    --status-red: #FB7185;   /* تنبيه */
+    --status-red-bg: rgba(251, 113, 133, 0.14);
+    --status-red-border: rgba(251, 113, 133, 0.45);
+    --status-yellow: #FBBF24; /* استعد */
+    --status-yellow-bg: rgba(251, 191, 36, 0.14);
+    --status-yellow-border: rgba(251, 191, 36, 0.45);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.07) 0%, transparent 40%);
+    color: var(--text);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+    padding-bottom: 90px; /* Safe space for sticky bottom navigation */
+  }
+
+  /* Safe Area Insets */
+  .safe-wrap {
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-right: max(16px, env(safe-area-inset-right));
+    padding-bottom: max(20px, env(safe-area-inset-bottom));
+    padding-left: max(16px, env(safe-area-inset-left));
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Header & Branding */
+  .header {
+    background: var(--surface-glass);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 14px 20px;
+    box-shadow: var(--shadow);
+  }
+  .header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    background: var(--nav-gradient);
+    color: #070D1A;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+  }
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  /* Voice Summary Button (Web Speech API) - Mandatory */
+  .btn-speech {
+    min-height: 48px;
+    padding: 10px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 12px;
+    border: 1px solid var(--border-light);
+    background: var(--surface-card);
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+  }
+  .btn-speech:hover {
+    border-color: var(--nav-accent);
+    transform: translateY(-2px);
+    background: var(--surface-hover);
+  }
+  .btn-speech.speaking {
+    border-color: var(--status-yellow);
+    background: var(--status-yellow-bg);
+    color: var(--status-yellow);
+  }
+
+  /* Eight Navigation Classification Buttons (Part 6 & 7) */
+  .nav-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    overflow-x: auto;
+    white-space: nowrap;
+    scrollbar-width: thin;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .nav-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .nav-btn {
+    min-height: 56px; /* Mandatory >= 56px touch target */
+    min-width: 135px;
+    padding: 12px 18px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface-card);
+    color: var(--muted);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+  .nav-btn:hover {
+    color: var(--text);
+    border-color: var(--nav-accent);
+    background: var(--surface-hover);
+  }
+  .nav-btn.active {
+    background: var(--nav-gradient);
+    color: #070D1A;
+    border-color: transparent;
+    font-weight: 800;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+  }
+
+  /* Mobile Sticky Bottom Navigation */
+  @media (max-width: 860px) {
+    .nav-bar {
+      position: fixed;
+      bottom: 0;
+      top: auto;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      border-bottom: none;
+      padding: 8px 12px max(8px, env(safe-area-inset-bottom)) 12px;
+    }
+    .nav-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 4px;
+    }
+    .nav-btn {
+      min-height: 56px;
+      font-size: 15px;
+      padding: 10px 14px;
+      min-width: 120px;
+    }
+  }
+
+  /* Traffic-Light Status Badges & Chips */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    border: 1px solid transparent;
+  }
+  .badge-green {
+    background: var(--status-green-bg);
+    color: var(--status-green);
+    border-color: var(--status-green-border);
+  }
+  .badge-red {
+    background: var(--status-red-bg);
+    color: var(--status-red);
+    border-color: var(--status-red-border);
+  }
+  .badge-yellow {
+    background: var(--status-yellow-bg);
+    color: var(--status-yellow);
+    border-color: var(--status-yellow-border);
+  }
+
+  /* Cards & Containers */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-tile {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi-tile::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 4px;
+    background: var(--nav-gradient);
+  }
+  .kpi-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-value {
+    font-size: 26px; /* Mandatory >= 24px */
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+  }
+  .kpi-sub {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Recommendation & Decision Cards */
+  .rec-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+    margin-bottom: 18px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+  .rec-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+  }
+  .rec-card.border-red { border-right: 6px solid var(--status-red); }
+  .rec-card.border-yellow { border-right: 6px solid var(--status-yellow); }
+  .rec-card.border-green { border-right: 6px solid var(--status-green); }
+
+  .rec-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .rec-symbol {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--text);
+  }
+  .rec-company {
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .rec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+    padding: 14px;
+    background: rgba(7, 13, 26, 0.6);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .rec-field-label {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .rec-field-val {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* ========================================================
+     Redesigned Mobile-First Stock Card System (EGX Cards)
+     Touch Targets >= 56px, Cairo Font, Progressive Disclosure
+     ======================================================== */
+  .stock-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    position: relative;
+  }
+  .stock-card:hover {
+    border-color: var(--border-light);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  }
+  .stock-card.status-green {
+    border-top: 5px solid var(--status-green);
+  }
+  .stock-card.status-yellow {
+    border-top: 5px solid var(--status-yellow);
+  }
+  .stock-card.status-red {
+    border-top: 5px solid var(--status-red);
+  }
+
+  /* 1. Status Banner */
+  .sc-banner {
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 800;
+    border-bottom: 1px solid var(--border);
+  }
+  .sc-banner.banner-yellow {
+    background: rgba(251, 191, 36, 0.12);
+    color: var(--status-yellow);
+    border-bottom-color: rgba(251, 191, 36, 0.25);
+  }
+  .sc-banner.banner-green {
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--status-green);
+    border-bottom-color: rgba(52, 211, 153, 0.25);
+  }
+  .sc-banner.banner-red {
+    background: rgba(251, 113, 133, 0.12);
+    color: var(--status-red);
+    border-bottom-color: rgba(251, 113, 133, 0.25);
+  }
+  .sc-banner-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .sc-banner-chip {
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .banner-yellow .sc-banner-chip {
+    background: rgba(251, 191, 36, 0.22);
+    color: #FDE68A;
+    border: 1px solid rgba(251, 191, 36, 0.5);
+  }
+  .banner-green .sc-banner-chip {
+    background: rgba(52, 211, 153, 0.22);
+    color: #A7F3D0;
+    border: 1px solid rgba(52, 211, 153, 0.5);
+  }
+  .banner-red .sc-banner-chip {
+    background: rgba(251, 113, 133, 0.22);
+    color: #FECDD3;
+    border: 1px solid rgba(251, 113, 133, 0.5);
+  }
+
+  /* Card Body */
+  .sc-body {
+    padding: 18px 20px;
+  }
+
+  /* 2. Stock Identity (Full name wrapping - NEVER truncated) */
+  .sc-identity-row {
+    margin-bottom: 12px;
+  }
+  .sc-stock-name {
+    font-size: 20px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.35;
+    margin: 0 0 8px 0;
+    white-space: normal; /* wraps cleanly to 2 lines; never ellipsis-truncate */
+    word-break: break-word;
+  }
+  .wbar {
+    width: 100%;
+    min-width: 90px;
+    height: 9px;
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .wbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0EA5E9, #38BDF8);
+    border-radius: 999px;
+    min-width: 4px;
+  }
+  .sc-chips-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .sc-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 5px 12px;
+    border-radius: 9px;
+    font-size: 13.5px;
+    font-weight: 700;
+    border: 1px solid var(--border);
+    background: rgba(7, 13, 26, 0.7);
+    color: var(--text);
+  }
+  .sc-chip-ticker {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38BDF8;
+    border-color: rgba(56, 189, 248, 0.35);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .sc-chip-confidence {
+    background: rgba(251, 191, 36, 0.12);
+    color: #FBBF24;
+    border-color: rgba(251, 191, 36, 0.35);
+    font-weight: 800;
+  }
+  .sc-chip-sector {
+    color: var(--muted);
+  }
+
+  /* 3. Hero Price & Daily Change */
+  .sc-price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 0 16px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .sc-price-val {
+    font-size: 32px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1;
+  }
+  .sc-price-val .curr {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-right: 4px;
+  }
+  .sc-change-badge {
+    font-size: 15.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    direction: ltr; /* Keeps numbers and minus sign intuitive */
+  }
+  .sc-change-badge.change-neg {
+    background: rgba(251, 113, 133, 0.16);
+    color: var(--status-red);
+    border: 1px solid rgba(251, 113, 133, 0.4);
+  }
+  .sc-change-badge.change-pos {
+    background: rgba(52, 211, 153, 0.16);
+    color: var(--status-green);
+    border: 1px solid rgba(52, 211, 153, 0.4);
+  }
+
+  /* 4. Single Decision Strip (Target & Stop Loss harmonious hierarchy) */
+  .sc-decision-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .sc-decision-box {
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid transparent;
+  }
+  .sc-target-box {
+    background: rgba(52, 211, 153, 0.08);
+    border-color: rgba(52, 211, 153, 0.3);
+  }
+  .sc-stop-box {
+    background: rgba(251, 113, 133, 0.08);
+    border-color: rgba(251, 113, 133, 0.3);
+  }
+  .sc-box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13.5px;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+  .sc-target-box .sc-box-header {
+    color: var(--status-green);
+  }
+  .sc-stop-box .sc-box-header {
+    color: var(--status-red);
+  }
+  .sc-box-val {
+    font-size: 22px;
+    font-weight: 900;
+    color: #FFFFFF;
+    line-height: 1.2;
+  }
+  .sc-box-val .curr {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-right: 3px;
+  }
+  .sc-box-pct {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 6px;
+    direction: ltr;
+  }
+  .sc-target-box .sc-box-pct {
+    background: rgba(52, 211, 153, 0.22);
+    color: var(--status-green);
+  }
+  .sc-stop-box .sc-box-pct {
+    background: rgba(251, 113, 133, 0.22);
+    color: var(--status-red);
+  }
+
+  /* 5. Progressive Disclosure Toggle Button */
+  .sc-toggle-btn {
+    width: 100%;
+    min-height: 56px; /* Touch target >= 56px */
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    margin-top: 10px;
+    margin-bottom: 12px;
+  }
+  .sc-toggle-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--border-light);
+  }
+  .sc-toggle-btn .sc-chevron {
+    transition: transform 0.25s ease;
+    font-size: 14px;
+    color: var(--nav-accent);
+  }
+  .sc-toggle-btn.expanded .sc-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* 6. Collapsible Drawer Content */
+  .sc-details-drawer {
+    display: none;
+    background: rgba(7, 13, 26, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    margin-bottom: 16px;
+    animation: scFadeIn 0.2s ease-in-out;
+  }
+  .sc-details-drawer.open {
+    display: block;
+  }
+  @keyframes scFadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Portfolio Position Row inside Drawer */
+  .sc-portfolio-box {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.28);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .sc-portfolio-header {
+    font-size: 14px;
+    font-weight: 800;
+    color: #FDE68A;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .sc-portfolio-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .sc-portfolio-sub {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  /* Secondary Details Grid (Watch Point, Waiting Range, R:R) */
+  .sc-secondary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sc-sec-item {
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .sc-sec-label {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .sc-sec-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  /* Dynamic Fair Price Box inside Drawer */
+  .sc-fair-price-box {
+    background: rgba(17, 27, 46, 0.9);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .sc-fair-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .sc-fair-status {
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: rgba(251, 191, 36, 0.15);
+    color: var(--status-yellow);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .sc-fair-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    width: 100%;
+    margin-top: 4px;
+  }
+
+  /* Secondary Action (السيولة) inside Drawer */
+  .sc-btn-secondary {
+    width: 100%;
+    min-height: 56px; /* Touch target >= 56px */
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 14px;
+    color: #38BDF8;
+    font-size: 15.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    text-decoration: none;
+  }
+  .sc-btn-secondary:hover {
+    background: rgba(56, 189, 248, 0.2);
+  }
+
+  /* 7. Primary Action Button (Full-width, one-thumb friendly) */
+  .sc-btn-primary {
+    width: 100%;
+    min-height: 56px; /* Touch target >= 56px */
+    background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+    border: none;
+    border-radius: 14px;
+    color: #FFFFFF;
+    font-size: 16.5px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+    text-decoration: none;
+    margin-top: 6px;
+  }
+  .sc-btn-primary:hover {
+    box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+    transform: translateY(-1px);
+  }
+  .sc-btn-primary:active {
+    transform: translateY(1px);
+  }
+
+  /* Toast Notification */
+  .sc-toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(17, 24, 39, 0.96);
+    border: 1px solid var(--nav-accent);
+    color: #FFFFFF;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 14.5px;
+    font-weight: 700;
+    z-index: 2000;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+    display: none;
+    pointer-events: none;
+    animation: scFadeIn 0.2s ease-in-out;
+  }
+
+  /* Tables & Responsive Stacking */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    text-align: right;
+  }
+  th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+  }
+  th {
+    background: var(--surface-card);
+    color: var(--muted);
+    font-weight: 700;
+  }
+  tr:hover td {
+    background: rgba(56, 189, 248, 0.04);
+  }
+
+  @media (max-width: 720px) {
+    .hide-mobile { display: none !important; }
+    .table-wrap { border: none; }
+    table, thead, tbody, th, td, tr { display: block; width: 100%; }
+    thead tr { position: absolute; top: -9999px; left: -9999px; }
+    tr {
+      background: var(--surface-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 14px;
+      padding: 14px;
+    }
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 15px;
+    }
+    td:last-child { border-bottom: none; }
+    td::before {
+      content: attr(data-label);
+      font-weight: 700;
+      color: var(--muted);
+      margin-left: 12px;
+    }
+  }
+
+  /* Bermaui Specific Levels Map Component */
+  .level-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--surface-card);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    border-right: 4px solid var(--nav-accent);
+  }
+
+  /* Discrepancy Note Box (F9) */
+  .alert-box {
+    background: var(--status-red-bg);
+    border: 1px solid var(--status-red-border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  .alert-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--status-red);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  /* Footnote */
+  .honesty-footnote {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <div class="brand-title">
+      <span>🛡️ محفظة البورصة المصرية</span>
+      <span class="brand-badge">صفحة مصدر مُدققة — سجلّ مُقاس لا توصيات</span>
+    </div>
+    <div class="header-actions">
+      <a class="btn-speech" href="index.html" style="text-decoration:none;"><span>🏠 العودة للرئيسية</span></a>
+    </div>
+  </div>
+</header>
+
+<nav class="nav-bar">
+  <div class="nav-container">
+    <a class="nav-btn" href="index.html"><span>🏠 الرئيسية</span></a>
+    <a class="nav-btn active" href="prime.html"><span>🏆 برايم</span></a>
+  </div>
+</nav>
+
+<main class="safe-wrap">
+
+  <!-- What is Prime + verdict -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">🏆 محتويات برايم — Prime Research</h2>
+      <span class="badge badge-green">🟢 أخضر — كسب الوزن التأكيدي S1: الأول والوحيد</span>
+    </div>
+    <p style="color:var(--muted); line-height:1.8;">
+      <strong style="color:var(--text);">Prime Research</strong> دار أبحاث مصرية تنشر تقارير TECHTalk الفنية (بالإنجليزية)
+      على موقعها myprimeresearch.com. وهي — كما وجد تدقيق التوافق — <strong style="color:var(--text);">المصدر المصري الوحيد الذي ينشر
+      جداول توصيات مفتوحة ومقفلة بالعوائد، بما فيها خسائره</strong>، ولهذا أمكن قياس سجلّه كاملًا بدل الاكتفاء بادعاءاته.
+      الصفحة دي بتعرض <strong style="color:var(--text);">السجلّ زي ما اتقاس فعلًا</strong> من أرشيفه المنشور (948 عددًا،
+      13 أكتوبر 2022 – 26 نوفمبر 2026) — مش زي ما بيعلن عنه.
+      <br>
+      <strong style="color:var(--status-yellow);">⚠️ أصفر — تنبيه:</strong> الصفحة دي قياس وتدقيق لسجلّ مصدر،
+      ومفيهاش أي توصية شراء أو بيع. القياس شمل كل الأسهم (بما فيها البنوك) لأن ده قياس دقة — أما التوصيات فحكمها منفصل.
+    </p>
+  </div>
+
+  <!-- Measured record -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">📏 السجلّ المُقاس — أرقام التدقيق (29 نوفمبر 2026)</h2>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;">
+      <span class="badge" style="font-size:14px;">إغلاقات موثقة أُعيد بناؤها: 203</span>
+      <span class="badge badge-green" style="font-size:14px;">🟢 أخضر — نسبة الإصابة (بلوغ الهدف): 67.3% (136/202)</span>
+      <span class="badge badge-red" style="font-size:14px;">🔴 أحمر — فشل صريح بوقف الخسارة: 30.2% (61/202)</span>
+      <span class="badge" style="font-size:14px;">متوسط العائد: +6.97%</span>
+      <span class="badge" style="font-size:14px;">وسيط العائد: +5.50%</span>
+      <span class="badge badge-green" style="font-size:14px;">🟢 أخضر — متوسط الفائض عن EGX30: +6.57% (وسيط +4.12%، ن=143)</span>
+      <span class="badge" style="font-size:14px;">الفائض عن مؤشر الكون متساوي الأوزان: +4.56% (ن=201)</span>
+      <span class="badge badge-yellow" style="font-size:14px;">🟡 أصفر — وسيط فترة الاحتفاظ: 8 أيام (متوسط 14.4) — دفتر تأرجح قصير جدًا</span>
+      <span class="badge" style="font-size:14px;">اتفاق إعادة الحساب مع عوائده المعلنة: 99.5% (194 صفًا)</span>
+    </div>
+    <p style="color:var(--muted); line-height:1.8; margin:0;">
+      من أصل 332 صفًا أُعيد بناؤها من الأرشيف: 203 إغلاقات موثقة (202 بعائد قابل للحساب الكمّي + توصية EAST باستراتيجية موثقة
+      وعائد غير مقروء)، و10 مراكز مفعّلة بلا نتيجة موثقة (حُسبت حدودًا فقط: الإصابة بين 64.2% و68.9% في كل الأحوال)،
+      و117 توصية معلّقة لم تُفعّل أبدًا (خارج إحصاء الأداء). العوائد سعرية فقط (بلا توزيعات)، والدخول هو سعر برايم النهائي
+      المعلن منه نفسه، والمعيار EGX30 على نوافذ مطابقة تمامًا (إغلاق مرجعي 26 نوفمبر 2026: ‏50,311.78 نقطة).
+    </p>
+  </div>
+
+  <!-- Verdict element by element -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">⚖️ الحكم على شريط الوزن — عنصرًا بعنصر</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>العنصر</th><th>المطلوب</th><th>المُقاس</th><th>الحكم</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>سجلّ عام قابل لإعادة الحساب</td><td>تاريخ + سهم + اتجاه + سعر مرجعي + هدف</td>
+            <td>أُعيد حساب 203 إغلاقات من الأرشيف العام؛ عوائده المعلنة تطابق حسابها من أسعاره في 99.5% من الصفوف (متوسط فرق مطلق 0.26 نقطة)</td>
+            <td><span class="badge badge-green">🟢 أخضر — يجتاز (بتحفظ موثّق تحت)</span></td>
+          </tr>
+          <tr>
+            <td>عدد الإغلاقات المُقاسة N</td><td>≥ 20</td><td>203</td>
+            <td><span class="badge badge-green">🟢 أخضر — يجتاز (10 أضعاف الحدّ)</span></td>
+          </tr>
+          <tr>
+            <td>نسبة الإصابة (بلوغ الهدف)</td><td>≥ 55%</td>
+            <td>67.3% — وبعزل عهد التنسيق A: ‏65.9%، وبأسوأ فرض لغير المحسومة: 64.2%</td>
+            <td><span class="badge badge-green">🟢 أخضر — يجتاز</span></td>
+          </tr>
+          <tr>
+            <td>متوسط فائض عن EGX30</td><td>موجب</td><td>+6.57% (وسيط +4.12%)، ومتحقق بمعيار الكون الموازي (+4.56%) وبمتوسط موجب في كل سنة</td>
+            <td><span class="badge badge-green">🟢 أخضر — يجتاز</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted); line-height:1.8;">
+      <strong style="color:var(--text);">النتيجة: Prime Research يكسب وزنًا تأكيديًا في عائلة المصادر (S1) — الأول والوحيد حتى تاريخ القياس.</strong>
+      الوزن التأكيدي معناه إن اتفاق برايم مع إشارة قائمة يزوّد الثقة فيها — مش إنه مصدر قرار لوحده أبدًا.
+      التحفظ الموثّق على عنصر إعادة الحساب: برايم نفسه لا يحفظ سجلّه في جداوله الحية (تصفير دوري، حذف يدوي لصف ECAP الخاسر،
+      إسقاط صامت للمعلّقات) — السجلّ موجود في متن الأرشيف لا في الجدول الحي، وقابلية إعادة الحساب قائمة بفضل بقاء التقارير.
+    </p>
+  </div>
+
+  <!-- Binding constraints -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">🔒 قيود الاستخدام الملزمة</h2>
+      <span class="badge badge-yellow">🟡 أصفر — الوزن مشروط، مش مطلق</span>
+    </div>
+    <div style="line-height:1.9;">
+      <p style="margin:0 0 10px 0;"><strong style="color:var(--text);">1) قيد الأفق:</strong> الوزن لدفتره الفني قصير الأجل فقط (وسيط احتفاظ 8 أيام).
+      تأكيده صالح لقرارات التداول القصيرة، و<strong style="color:var(--text);">لا</strong> يُحتسب تأكيدًا لقرارات استثمار طويلة الأجل — لا سجلّ أساسيًا مُقاسًا له أصلًا.</p>
+      <p style="margin:0 0 10px 0;"><strong style="color:var(--text);">2) قيد حجم العائد:</strong> أرباحه المعلنة محجوزة «عند لمس المستوى» لا عند الإغلاق،
+      فتُخصم منها <strong style="color:var(--text);">~25–30%</strong> عند تقدير ما يمكن تنفيذه فعليًا عند الإغلاقات. نسبة الإصابة نفسها لا تُخصم — الأهداف لُمست فعلًا.</p>
+      <p style="margin:0 0 10px 0;"><strong style="color:var(--text);">3) قيد المعايرة:</strong> يُعاد قياسه كل 6 أشهر. فائضه تضاءل بوضوح في 2025–2026
+      (+0.2 إلى +1.0 نقطة عن الكون) — وهبوطه تحت الشريط في أي إعادة قياس <strong style="color:var(--text);">يسحب الوزن فورًا</strong>.</p>
+      <p style="margin:0;"><strong style="color:var(--text);">تنبيه تشغيلي:</strong> دفتره الفني كان فارغًا تمامًا عند تاريخ القياس (تصفير نوفمبر) —
+      الوزن نظري حتى يستأنف مراكز حية قابلة للمتابعة.</p>
+    </div>
+  </div>
+
+  <!-- By year -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">📅 الأداء حسب سنة الخروج</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>السنة</th><th>ن</th><th>الإصابة</th><th>وسيط العائد</th><th>متوسط العائد</th><th>فائض الكون (متوسط)</th><th>التقييم</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2022</td><td>9</td><td>66.7%</td><td>+8.03%</td><td>+8.60%</td><td>+0.95%</td><td><span class="badge badge-green">🟢 أخضر — قوي</span></td></tr>
+          <tr><td>2023</td><td>128</td><td>67.2%</td><td>+5.46%</td><td>+8.46%</td><td>+6.64%</td><td><span class="badge badge-green">🟢 أخضر — قوي</span></td></tr>
+          <tr><td>2024 (جزئية: يناير–أبريل فقط)</td><td>7</td><td>71.4%</td><td>−3.57%</td><td>+9.41%</td><td>+4.64%</td><td><span class="badge badge-yellow">🟡 أصفر — عيّنة صغيرة جزئية</span></td></tr>
+          <tr><td>2025</td><td>37</td><td>67.6%</td><td>+5.00%</td><td>+3.07%</td><td>+0.95%</td><td><span class="badge badge-green">🟢 أخضر — قوي، والفائض يتضاءل</span></td></tr>
+          <tr><td>2026 (حتى 26 نوفمبر)</td><td>21</td><td>61.9%</td><td>+7.95%</td><td>+6.35%</td><td>+0.23%</td><td><span class="badge badge-yellow">🟡 أصفر — متوسط، والفائض شبه منعدم</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted); line-height:1.8; margin-bottom:0;">
+      الإصابة مستقرة بشكل لافت حول 62–71% في كل السنوات؛ لكن الفائض عن السوق — وهو روح الوزن — تضاءل بوضوح في 2025–2026 مقارنة بـ2023.
+    </p>
+  </div>
+
+  <!-- By sector -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">🏭 الأداء حسب القطاع (ن ≥ 8 فقط)</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>القطاع</th><th>ن</th><th>الإصابة</th><th>وسيط العائد</th><th>التقييم</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>إنشاءات</td><td>9</td><td>88.9%</td><td>+8.2%</td><td><span class="badge badge-green">🟢 أخضر — قوي</span></td></tr>
+          <tr><td>صناعات</td><td>8</td><td>87.5%</td><td>+5.7%</td><td><span class="badge badge-green">🟢 أخضر — قوي</span></td></tr>
+          <tr><td>عقارات</td><td>45</td><td>75.6%</td><td>+5.8%</td><td><span class="badge badge-green">🟢 أخضر — قوي (أكبر عيّنة)</span></td></tr>
+          <tr><td>أدوية / صحة</td><td>12</td><td>66.7%</td><td>+3.65%</td><td><span class="badge badge-green">🟢 أخضر — قوي</span></td></tr>
+          <tr><td>خدمات مالية</td><td>31</td><td>64.5%</td><td>+4.6%</td><td><span class="badge badge-yellow">🟡 أصفر — متوسط</span></td></tr>
+          <tr><td>أغذية</td><td>15</td><td>60.0%</td><td>+6.8%</td><td><span class="badge badge-yellow">🟡 أصفر — متوسط</span></td></tr>
+          <tr><td>بنوك</td><td>17</td><td>52.9%</td><td>+5.3%</td><td><span class="badge badge-yellow">🟡 أصفر — متوسط (قياس سجلّ برايم، لا توصية)</span></td></tr>
+          <tr><td>سلع معمّرة</td><td>10</td><td>30.0%</td><td>−3.75%</td><td><span class="badge badge-red">🔴 أحمر — ضعيف</span></td></tr>
+          <tr><td>أسمدة / كيماويات</td><td>8</td><td>12.5%</td><td>−3.4%</td><td><span class="badge badge-red">🔴 أحمر — ضعيف جدًا</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted); line-height:1.8; margin-bottom:0;">
+      القطاعات الأصغر من 8 إغلاقات لم تُعرض — عيّنات لا تُبنى عليها أحكام. أقوى قطاعاته حجمًا وأداءً: العقارات (45 إغلاقًا).
+      وأضعفها بفارق كبير: الأسمدة/الكيماويات والسلع المعمّرة — تأكيده فيهما تحديدًا يستحق حذرًا مضاعفًا.
+    </p>
+  </div>
+
+  <!-- Market spot-check -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">🔍 فحص الاتفاق مع أسعار السوق الفعلية</h2>
+      <span class="badge badge-green">🟢 أخضر — لا سعر مخترع في أي صف مفحوص</span>
+    </div>
+    <p style="color:var(--muted); line-height:1.9;">
+      فُحصت <strong style="color:var(--text);">23 إغلاقًا موثقًا</strong> ضد سلاسل أسعار مستقلة عن برايم (استُبعدت ORAS لسلسلة مجمّدة، فبقي 22 صفًا):
+      <br>• <strong style="color:var(--text);">الخسائر دقيقة تقريبًا حرفيًا:</strong> كل صفوف وقف الخسارة التسعة المفحوصة جاء عائد السوق إغلاقًا-لإغلاق ضمن 3 نقاط من المعلن (أغلبها ضمن 1.5 نقطة) — برايم يحجز خسائره عند مستويات تداولت فعلًا.
+      <br>• <strong style="color:var(--text);">الأرباح محجوزة عند لمس المستوى:</strong> من 9 صفوف جني أرباح معروفة النوافذ، واحدة فقط ضمن 3 نقاط من عائد الإغلاق؛ الباقي أعلى منه بـ3.2–8.3 نقطة (وسيط المعلن +9.4% مقابل +6.9% قابل للتحقق عند الإغلاقات في العيّنة نفسها). مستوى الخروج لُمس بإغلاق يومي في 15 من 20 حالة قابلة للفحص، وVLMRA تأكدت ببيانات OHLC (أعلى سعر 33.47 تجاوز خروجها المحجوز 32.50).
+      <br>• <strong style="color:var(--text);">العمالقة الأربعة</strong> (SWDY ‏+46.1%، POUL ‏+53.1%، CCAP ‏+50.9%، PHDC ‏+50.8%): مستوياتهم حقيقية والسوق حقق +38.9% إلى +43.5% من آخر لمسة لمستوى دخولهم — لكن نوافذهم غير قابلة للتحقق، وهي موضع اشتباه انحياز العرض الوحيد (عهد A) — والحكم لا يعتمد عليها.
+    </p>
+  </div>
+
+  <!-- Status at measurement -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">📌 حالته عند القياس — لقطة 26 نوفمبر 2026</h2>
+      <span class="badge badge-yellow">🟡 أصفر — لقطة بتاريخها، مش حالة حية</span>
+    </div>
+    <p style="color:var(--muted); line-height:1.9; margin-bottom:0;">
+      • دفتر TECHTalk الفني <strong style="color:var(--text);">فارغ تمامًا</strong> في 26 نوفمبر 2026 (الجدولان N/A منذ التصفير بين 2 و15 نوفمبر) — لا توصيات فنية مفتوحة يُحكم عليها.
+      <br>• التوصية المفتوحة الوحيدة في كل برايم: أساسية خارج TECHTalk — <strong style="color:var(--text);">المصرية للاتصالات ETEL: شراء، هدف 166 جنيهًا</strong>
+      (نُشرت 12 نوفمبر 2026)؛ آخر إغلاق 135.90 جنيهًا (26 نوفمبر)، أي ~18% دون الهدف، وعمرها أسبوعان —
+      <strong style="color:var(--text);">مفتوحة ومبكر الحكم عليها</strong>، ولا تصنع سجلًّا أساسيًا. (الأرقام دي مستويات برايم المنشورة نفسها — بيانات سوق، مش بيانات محفظة.)
+    </p>
+  </div>
+
+  <!-- Coverage honesty -->
+  <div class="card">
+    <div class="card-header">
+      <h2 class="card-title">🧾 حدود التغطية — بصراحة</h2>
+    </div>
+    <p style="color:var(--muted); line-height:1.9; margin-bottom:0;">
+      • أكتوبر 2022 – ديسمبر 2023: <strong style="color:var(--text);">كل الأعداد قُرئت</strong> (299 عددًا) — 137 إغلاقًا.
+      <br>• يناير – منتصف أبريل 2024: تغطية جزئية (16 من 55 تقريرًا؛ حدّ معدل أوقف الجلب) — 7 إغلاقات فقط، فمساهمة 2024 في الحكم محدودة.
+      <br>• <strong style="color:var(--status-red);">🔴 أحمر — مايو – ديسمبر 2024 لم تُحصَد أصلًا</strong> — فجوة معلنة؛ مراكز تلك الشهور غائبة من السجلّ المُقاس.
+      <br>• 2025: العمود الأسبوعي كامل + أعداد ملء — 37 إغلاقًا. و2026 حتى 26 نوفمبر — 22 إغلاقًا.
+      <br>• <strong style="color:var(--text);">عهد التنسيق A</strong> (13 أكتوبر 2022 – 25 فبراير 2023) استُبعد من أساس الحكم: 14 مركزًا ظهرت عند إغلاقها فقط وكلها رابحة (إصابة العهد وحده 76.5%، ن=17 — لا تُستخدم). الحكم مبني على ما بعده (65.9%، ن=185) ويصمد.
+      <br>• داخل الإطار المحصود، 203 من 213 مركزًا مفعّلًا لها نتيجة موثقة (95.3%)؛ والمراكز العشرة الباقية حُسبت حدودًا لا أرقامًا.
+      <br>• 117 توصية معلّقة (35% من الصفوف) حذفها برايم صامتًا لأنها لم تُفعّل — لم تدخل الأداء لأنها لم تكن مراكز، لكنها تضخّم النشاط الظاهر لمن يتابع الجداول الحية فقط.
+    </p>
+  </div>
+
+  <div style="font-size:13px; color:var(--muted); line-height:1.7; margin-top:8px;">
+    مصدر القياس: تقرير «تدقيق سجلّ Prime Research» بتاريخ 29 نوفمبر 2026 (PRIME-TRACK-RECORD-AUDIT-2026-11-29) —
+    الجدول الخام القابل لإعادة التدقيق محفوظ مع فريق التدقيق. تحليل وقياس للمساعدة — مش نصيحة مالية مضمونة.
+  </div>
+
+</main>
+
+</body>
+</html>
