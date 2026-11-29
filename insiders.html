@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تعاملات الداخلين — محفظة البورصة المصرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070D1A; --surface: rgba(17, 24, 39, 0.94); --surface-card: #111B2E; --surface-hover: #1E2D48;
+    --border: #26354D; --border-light: #334460; --text: #F1F5F9; --muted: #94A3B8;
+    --nav-gradient: linear-gradient(135deg, #38BDF8 0%, #818CF8 100%); --nav-accent: #38BDF8;
+    --status-green: #34D399; --status-green-bg: rgba(52, 211, 153, 0.14); --status-green-border: rgba(52, 211, 153, 0.45);
+    --status-red: #FB7185; --status-red-bg: rgba(251, 113, 133, 0.14); --status-red-border: rgba(251, 113, 133, 0.45);
+    --status-yellow: #FBBF24; --status-yellow-bg: rgba(251, 191, 36, 0.14); --status-yellow-border: rgba(251, 191, 36, 0.45);
+    --shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0; background-color: var(--bg);
+    background-image: radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.07) 0%, transparent 40%),
+                      radial-gradient(circle at 90% 80%, rgba(129, 140, 248, 0.07) 0%, transparent 40%);
+    color: var(--text); font-family: 'Cairo', sans-serif; font-size: 16px; line-height: 1.7; }
+  .header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px; }
+  .header-content { max-width: 1400px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+  .brand-title { font-size: 22px; font-weight: 900; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .brand-badge { font-size: 13px; font-weight: 700; color: var(--nav-accent); border: 1px solid var(--border-light); padding: 4px 10px; border-radius: 10px; }
+  .nav-bar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 12px 16px; overflow-x: auto; white-space: nowrap; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+  .nav-container { max-width: 1400px; margin: 0 auto; display: flex; gap: 12px; align-items: center; }
+  .nav-btn { min-height: 56px; min-width: 135px; padding: 12px 18px; font-size: 16px; font-weight: 700; border-radius: 14px;
+    border: 1px solid var(--border); background: var(--surface-card); color: var(--muted); cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; font-family: 'Cairo', sans-serif; }
+  .nav-btn.active { background: var(--nav-gradient); color: #070D1A; border-color: transparent; font-weight: 800; box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35); }
+  .nav-btn:hover { color: var(--text); border-color: var(--nav-accent); background: var(--surface-hover); }
+  .wrap { max-width: 1400px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1 { font-size: 26px; font-weight: 900; margin: 8px 0 4px; }
+  h2 { font-size: 21px; font-weight: 800; margin: 30px 0 12px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .rule-box { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: 16px; padding: 16px 20px; box-shadow: var(--shadow); }
+  .rule-box b { color: var(--nav-accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 4px; }
+  .chip { background: var(--surface-card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; font-weight: 700; font-size: 14px; }
+  .chip b { color: var(--nav-accent); }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+  .card { background: var(--surface-card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; box-shadow: var(--shadow); }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+  .ticker { font-weight: 900; font-size: 19px; color: var(--nav-accent); }
+  .company { font-weight: 700; }
+  .weight { color: var(--muted); font-size: 14px; font-weight: 700; }
+  .badges { margin: 10px 0; }
+  .badge { display: inline-block; padding: 6px 12px; border-radius: 10px; font-weight: 800; font-size: 14px; border: 1px solid; }
+  .badge-green { background: var(--status-green-bg); color: var(--status-green); border-color: var(--status-green-border); }
+  .badge-red { background: var(--status-red-bg); color: var(--status-red); border-color: var(--status-red-border); }
+  .badge-yellow { background: var(--status-yellow-bg); color: var(--status-yellow); border-color: var(--status-yellow-border); }
+  .badge-grey { background: rgba(148, 163, 184, 0.12); color: var(--muted); border-color: rgba(148, 163, 184, 0.4); }
+  .nums { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--muted); font-size: 14px; }
+  .nums b { color: var(--text); }
+  .note { margin: 10px 0 0; font-size: 15px; }
+  .audit { margin: 8px 0 0; font-size: 14px; color: var(--status-yellow); }
+  .treasury { margin: 8px 0 0; font-size: 14px; color: var(--nav-accent); }
+  .caveat { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; background: var(--surface-card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: right; vertical-align: top; font-size: 14px; }
+  th { background: var(--surface-hover); font-weight: 800; }
+  td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .note-cell { min-width: 260px; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; border: 1px solid var(--border-light); color: var(--muted); border-radius: 8px; padding: 2px 8px; margin-top: 4px; }
+  .tag-red { color: var(--status-red); border-color: var(--status-red-border); background: var(--status-red-bg); }
+  .tag-yellow { color: var(--status-yellow); border-color: var(--status-yellow-border); background: var(--status-yellow-bg); }
+  .table-scroll { overflow-x: auto; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 36px; border-top: 1px solid var(--border); padding-top: 14px; }
+  footer li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header class="header">
+  <div class="header-content">
+    <div class="brand-title"><span>🛡️ محفظة البورصة المصرية</span><span class="brand-badge">إصدار العرض العام — أوزان نسبية (محمي الخصوصية)</span></div>
+    <span class="brand-badge">البيانات حتى إغلاق الأحد 29 نوفمبر 2026</span>
+  </div>
+</header>
+<nav class="nav-bar">
+  <div class="nav-container">
+    <a class="nav-btn" href="index.html"><span>🏦 محفظتي</span></a>
+    <a class="nav-btn active" href="insiders.html"><span>👥 تعاملات الداخلين</span></a>
+  </div>
+</nav>
+<div class="wrap">
+  <h1>👥 تعاملات الداخلين — صافي الشراء وصافي البيع</h1>
+  <div class="rule-box">
+    <p style="margin:0"><b>قاعدة الدكتور:</b> الشراء الداخلي لا يُعد إشارة إلا إذا كان <b>شراءً صافيًا</b> — لا يقابله بيع من الداخليين أنفسهم خلال <b>±30 يومًا</b> قبل الشراء أو بعده (لا جولات شراء ثم بيع). صافي الشراء الداخلي — بما فيه شراء الشركة لأسهمها (أسهم الخزينة) — <b>إشارة إيجابية</b>: الداخليون يرون السهم دون قيمته. وصافي البيع الداخلي/التوزيع <b>إشارة سلبية</b>.</p>
+    <p style="margin:8px 0 0">النافذة: آخر ستة أشهر (29 مايو – 29 نوفمبر 2026). التجميع على مستوى الشركة عبر كل فئات الداخليين، لأن نشرة البورصة تُفصح عن صفة المتعامل لا اسمه. الشراء «مُلغى» إذا عادلته بيوع ≥ كميته داخل ±30 يومًا؛ وإذا عادلت البيوع ≥20% من مشتريات النافذة لا يُسمّى السهم صافي شراء مهما كان الصافي الحسابي.</p>
+  </div>
+  <div class="chips">
+    <span class="chip">أسهم مُغطاة: <b>34</b></span>
+    <span class="chip">عمليات مُدوَّنة: <b>218</b> (داخل النافذة: 184)</span>
+    <span class="chip">مشتريات مؤهَّلة: <b>30</b></span>
+    <span class="chip">معوَّضة جزئيًا: <b>17</b></span>
+    <span class="chip">مشتريات مُلغاة كجولات: <b>41</b></span>
+  </div>
+
+  <h2>📌 أسهم المحفظة أولًا</h2>
+  <div class="cards">
+<div class="card">
+<div class="card-head"><div><span class="ticker">POUL</span> <span class="company">القاهرة للدواجن</span></div>
+<span class="weight">الوزن 16.27%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا توجد أي تعاملات داخليين داخل نافذة الستة أشهر؛ آخر تعامل مسجل شراء صغير في أبريل 2026.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">VLMRA</span> <span class="company">فالمور القابضة للاستثمار</span></div>
+<span class="weight">الوزن 11.47%</span></div>
+<div class="badges"><span class="badge badge-yellow">🟡 مختلط / جولات — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="treasury">🏦 أسهم خزينة: 5 بيان شراء / 2 بيان بيع داخل النافذة (الكميات غير مُسترجعة — انظر حدود التغطية).</p>
+<p class="note">تعاملات النشرة كلها قبل النافذة وكانت أزواجًا متطابقة الكمية (شراء 258 ثم بيع 258، شراء 134 ثم بيع 134) أي جولات. داخل النافذة: الشركة باعت أسهم خزينة في 3 و7 سبتمبر ثم عادت فاشترت أسهم خزينة في 28 سبتمبر و1 و18 و21 و28 أكتوبر — نشاط خزينة ذو اتجاهين خلال ~7 أسابيع، والكميات غير متاحة في المصادر المفتوحة.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">OLFI</span> <span class="company">عبور لاند للصناعات الغذائية</span></div>
+<span class="weight">الوزن 10.28%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-20,000,000 سهم</b></span><span>شراء: 21,092,220</span><span>بيع: 41,092,220</span><span>عمليات: 3 شراء / 2 بيع</span><span>الفترة: 2026-07-21 ← 2026-08-13</span></div>
+<p class="audit">⛔ مشتريات مُلغاة كجولات: 3 عملية (21,092,220 سهم) — بيوع معادِلة داخل ±30 يومًا.</p>
+<p class="note">في 21 يوليو 2026: ثلاث عمليات شراء مجموعها 21,092,220 سهمًا يقابلها في اليوم نفسه بيع 21,092,220 سهمًا بالضبط — تحويل داخلي/جولة مكتملة، فأُلغيت المشتريات الثلاث. ثم بيع صافٍ منفصل 20,000,000 سهم (5.00% من الشركة) في 13 أغسطس 2026.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">TMGH</span> <span class="company">مجموعة طلعت مصطفى القابضة</span></div>
+<span class="weight">الوزن 8.11%</span></div>
+<div class="badges"><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></div>
+<div class="nums"><span>الصافي: <b>+3,684,000 سهم</b></span><span>شراء: 3,694,000</span><span>بيع: 10,000</span><span>عمليات: 11 شراء / 1 بيع</span><span>الفترة: 2026-07-20 ← 2026-11-25</span></div>
+<p class="audit">◐ مشتريات معوَّضة جزئيًا: 6 عملية (بيوع أصغر داخل النافذة).</p>
+<p class="note">شراء داخلي متراكم ومستمر من يوليو إلى نوفمبر 2026. البيع الوحيد (10,000 سهم في 20 يوليو) يمثل 0.27% فقط من إجمالي المشتريات — تعويض جزئي ضئيل لا يُلغي الإشارة. أكبر دفعة: 2,025,000 سهم في جلسة 25 نوفمبر (450,000 + 1,575,000 — اليوم السابع).</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">EGAL</span> <span class="company">مصر للالومنيوم</span></div>
+<span class="weight">الوزن 7.11%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا تعاملات لداخليين في نشرات البورصة المقروءة.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">RMDA</span> <span class="company">العاشر من رمضان للصناعات الدوائية — راميدا</span></div>
+<span class="weight">الوزن 6.82%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-8,478,572 سهم</b></span><span>شراء: 292,000</span><span>بيع: 8,770,572</span><span>عمليات: 1 شراء / 9 بيع</span><span>الفترة: 2026-08-02 ← 2026-11-02</span></div>
+<p class="note">موجة بيع داخلي في 2–11 أغسطس 2026 مجموعها 8,770,572 سهمًا. شراء 2 نوفمبر (292,000 سهم) مؤهَّل وفق القاعدة (بعد آخر بيع بـ83 يومًا، بلا بيوع لاحقة) لكنه يعادل 3.3% فقط من بيوع أغسطس — الصافي العام بيعي بوضوح.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">CLHO</span> <span class="company">شركة مستشفى كليوباترا</span></div>
+<span class="weight">الوزن 5.3%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-109,797 سهم</b></span><span>شراء: 0</span><span>بيع: 109,797</span><span>عمليات: 0 شراء / 5 بيع</span><span>الفترة: 2026-06-23 ← 2026-09-01</span></div>
+<p class="note">بيوع داخلية صغيرة متكررة بلا أي شراء مقابل — صافي بيع داخل النافذة 109,797 سهمًا (حجم صغير نسبةً للشركة).</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">MCQE</span> <span class="company">مصر للأسمنت — قنا</span></div>
+<span class="weight">الوزن 4.47%</span></div>
+<div class="badges"><span class="badge badge-yellow">🟡 مختلط / جولات — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>+552,713 سهم</b></span><span>شراء: 784,253</span><span>بيع: 231,540</span><span>عمليات: 3 شراء / 7 بيع</span><span>الفترة: 2026-10-06 ← 2026-11-09</span></div>
+<p class="audit">⛔ مشتريات مُلغاة كجولات: 2 عملية (84,253 سهم) — بيوع معادِلة داخل ±30 يومًا.</p>
+<p class="audit">◐ مشتريات معوَّضة جزئيًا: 1 عملية (بيوع أصغر داخل النافذة).</p>
+<p class="note">تدفق ذو اتجاهين في أكتوبر: بيوع 231,540 سهمًا (6–14 أكتوبر) ثم شراء 783,077 سهمًا (26–27 أكتوبر)، وجولة متطابقة تمامًا (شراء 1,176 في 8 نوفمبر وبيع 1,176 في 9 نوفمبر). البيوع تعادل 29.5% من المشتريات وكلها داخل ±30 يومًا من المشتريات — لا تُقرأ كإشارة شراء نظيفة وفق قاعدة الدكتور.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">ISPH</span> <span class="company">ابن سينا فارما</span></div>
+<span class="weight">الوزن 3.1%</span></div>
+<div class="badges"><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></div>
+<div class="nums"><span>الصافي: <b>+925,809 سهم</b></span><span>شراء: 925,809</span><span>بيع: 0</span><span>عمليات: 10 شراء / 0 بيع</span><span>الفترة: 2026-10-07 ← 2026-11-04</span></div>
+<p class="treasury">🏦 أسهم خزينة: 7 بيان شراء / 0 بيان بيع داخل النافذة (الكميات غير مُسترجعة — انظر حدود التغطية).</p>
+<p class="note">شراء داخلي صافٍ ومتكرر (10 عمليات شراء، صفر بيع) مجموعها 925,809 أسهم في أكتوبر–نوفمبر، وفوقه برنامج شراء أسهم خزينة نشط: 7 بيانات تنفيذ شراء خزينة بين 22 و29 نوفمبر 2026 (الكميات داخل ملفات البورصة ولم تُسترجع). أقوى صورة شراء داخلي بين أسهم المحفظة.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">CMS</span> <span class="company">صندوق CMS (وثائق استثمار)</span></div>
+<span class="weight">الوزن 2.28%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">وثائق صندوق استثمار؛ نظام إفصاحات تعاملات الداخليين لا ينطبق عليها. لقطة البيانات 28 نوفمبر 2026: «لا توجد تعاملات مسجلة».</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">BWA</span> <span class="company">صندوق BWA (وثائق استثمار)</span></div>
+<span class="weight">الوزن 2.26%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">وثائق صندوق استثمار؛ نظام إفصاحات تعاملات الداخليين لا ينطبق عليها. لقطة البيانات 28 نوفمبر 2026: «لا توجد تعاملات مسجلة».</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">MPCI</span> <span class="company">ممفيس للأدوية والصناعات الكيماوية</span></div>
+<span class="weight">الوزن 2.16%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-340 سهم</b></span><span>شراء: 0</span><span>بيع: 340</span><span>عمليات: 0 شراء / 2 بيع</span><span>الفترة: 2026-08-12 ← 2026-08-16</span></div>
+<p class="note">داخل النافذة: بيعان رمزيان فقط (200 + 140 سهمًا) — صافي بيع شكلي بحجم ضئيل جدًا لا وزن له عمليًا.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">CIRA</span> <span class="company">القاهرة للاستثمار والتنمية العقارية — سيرا للتعليم</span></div>
+<span class="weight">الوزن 2.07%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا تعاملات لداخليين في نشرات البورصة المقروءة.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">MFPC</span> <span class="company">مصر لإنتاج الأسمدة — موبكو</span></div>
+<span class="weight">الوزن 1.99%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا تعاملات لداخليين في نشرات البورصة المقروءة.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">MICH</span> <span class="company">مصر لصناعة الكيماويات</span></div>
+<span class="weight">الوزن 1.88%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-477,939 سهم</b></span><span>شراء: 0</span><span>بيع: 477,939</span><span>عمليات: 0 شراء / 10 بيع</span><span>الفترة: 2026-09-27 ← 2026-11-19</span></div>
+<p class="note">بيع داخلي منهجي متدرج: 10 عمليات بيع بين 27 سبتمبر و19 نوفمبر 2026 مجموعها 477,939 سهمًا، بلا أي شراء مقابل في السجل الظاهر.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">AMOC</span> <span class="company">الاسكندرية للزيوت المعدنية — أموك</span></div>
+<span class="weight">الوزن 1.67%</span></div>
+<div class="badges"><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></div>
+<div class="nums"><span>الصافي: <b>+150,000 سهم</b></span><span>شراء: 150,000</span><span>بيع: 0</span><span>عمليات: 3 شراء / 0 بيع</span><span>الفترة: 2026-11-08 ← 2026-11-22</span></div>
+<p class="note">داخل النافذة: ثلاث عمليات شراء في نوفمبر 2026 مجموعها 150,000 سهم وبلا أي بيع — شراء صافٍ مؤهَّل. (خارج النافذة: بيع كبير 38,745,000 سهم في فبراير 2026 لا يدخل التصنيف.)</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">CERA</span> <span class="company">العربية للخزف — سيراميكا ريماس</span></div>
+<span class="weight">الوزن 1.12%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-256,932,432 سهم</b></span><span>شراء: 0</span><span>بيع: 256,932,432</span><span>عمليات: 0 شراء / 10 بيع</span><span>الفترة: 2026-09-13 ← 2026-10-06</span></div>
+<p class="note">تخارج ضخم: مساهم رئيسي باع 95,600,000 سهم (13–14 سبتمبر) ثم واصل مجلس الإدارة/الداخليون البيع حتى 6 أكتوبر — مجموع البيوع الظاهرة 256,932,432 سهمًا (نحو 23.8% من الشركة) في أقل من شهر، بلا عملية شراء واحدة. أخطر إشارة بيع داخلي في المحفظة.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">KORA</span> <span class="company">قرة لمشروعات الطاقة والاستثمار</span></div>
+<span class="weight">الوزن 0.63%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<div class="nums"><span>الصافي: <b>-386,974,559 سهم</b></span><span>شراء: 516,443</span><span>بيع: 387,491,002</span><span>عمليات: 6 شراء / 5 بيع</span><span>الفترة: 2026-10-18 ← 2026-11-25</span></div>
+<p class="audit">⛔ مشتريات مُلغاة كجولات: 5 عملية (513,850 سهم) — بيوع معادِلة داخل ±30 يومًا.</p>
+<p class="note">توزيع ضخم: بيع 184,518,861 سهمًا (8.20%) في 20 أكتوبر و202,578,891 سهمًا (9.00%) في 21 أكتوبر 2026، تزامنًا مع زيادة رأس المال. كل مشتريات أكتوبر الصغيرة محاطة ببيوع أكبر منها خلال أيام فأُلغيت كجولات. شراء 25 نوفمبر (2,593 سهمًا، مجموعة مرتبطة — اليوم السابع) مؤهَّل شكليًا لكنه ضئيل لا يغيّر الصورة.</p>
+<p class="caveat">⚠ التاريخ مبتور: المصدر العام يعرض أحدث 10 عمليات فقط — قد توجد عمليات أقدم داخل النافذة لم تُسترجع.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">ETEL</span> <span class="company">المصرية للاتصالات</span></div>
+<span class="weight">الوزن 0.03%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا تعاملات لداخليين في نشرات البورصة المقروءة.</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">ORHD</span> <span class="company">أوراسكوم للتنمية مصر</span></div>
+<span class="weight">الوزن 0.0%</span></div>
+<div class="badges"><span class="badge badge-grey">⚪ لا تعاملات مُفصح عنها — لا إشارة</span></div>
+<div class="nums"><span>الصافي: <b>0 سهم</b></span><span>شراء: 0</span><span>بيع: 0</span><span>عمليات: 0 شراء / 0 بيع</span><span>الفترة: —</span></div>
+<p class="note">لا تعاملات لداخليين في نشرات البورصة المقروءة. (الوزن 0.00% — مركز مُصفّى/هامشي في لقطة المحفظة.)</p>
+</div>
+<div class="card">
+<div class="card-head"><div><span class="ticker">KORA_r1</span> <span class="company">قرة لمشروعات الطاقة والاستثمار — حق اكتتاب</span></div>
+<span class="weight">الوزن 10.96%</span></div>
+<div class="badges"><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></div>
+<p class="note">سهم اكتتاب — لم يُطرح للتداول بعد. (يُعرض أخيرًا دون تعليق بأمر الدكتور؛ سجل الداخليين هو سجل شركة قرة — انظر KORA.)</p>
+</div>
+  </div>
+
+  <h2>🌐 السوق — حالات بارزة خارج المحفظة</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>السهم</th><th>التصنيف</th><th>الصافي (سهم)</th><th>شراء</th><th>بيع</th><th>مُلغاة</th><th>ملحوظة</th></tr></thead>
+    <tbody>
+<tr><td><b>CCAP</b><br><small>القلعة للاستثمارات المالية</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></td><td class="num">+2,079,700</td><td class="num">2,122,700</td><td class="num">43,000</td><td class="num">4</td><td class="note-cell">ذروة الإشارة: شراء مجموعة مرتبطة 2,000,000 سهم في جلسة 25 نوفمبر 2026 (اليوم السابع). مشتريات أكتوبر الصغيرة (6 و14 و15 أكتوبر) أُلغيت لوقوعها داخل ±30 يومًا من بيع 16 سبتمبر (43,000 سهم)؛ مشتريات 18 أكتوبر فصاعدًا مؤهَّلة.</td></tr>
+<tr><td><b>FWRY</b><br><small>فوري لتكنولوجيا البنوك والمدفوعات الإلكترونية</small> <span class="tag tag-red">لا توصيات بأمر الدكتور</span> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></td><td class="num">+3,252,918</td><td class="num">3,273,146</td><td class="num">20,228</td><td class="num">0</td><td class="note-cell">تراكم شراء من مجموعة مرتبطة طوال نوفمبر (3,273,146 سهمًا) مقابل بيع داخلي وحيد صغير (20,228 سهمًا في 18 نوفمبر = تعويض جزئي 0.6%). تنبيه: فوري ضمن قائمة «لا توصيات بأمر الدكتور» (شركات الإقراض الربوي) — هذا التصنيف قياس للتعاملات فقط وليس توصية.</td></tr>
+<tr><td><b>ABUK</b><br><small>أبو قير للأسمدة والصناعات الكيماوية</small></td><td><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></td><td class="num">+500,000</td><td class="num">500,000</td><td class="num">0</td><td class="num">0</td><td class="note-cell">شراء داخلي صافٍ 500,000 سهم في 17 نوفمبر 2026، بلا بيع داخل النافذة.</td></tr>
+<tr><td><b>EFID</b><br><small>إيديتا للصناعات الغذائية</small></td><td><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></td><td class="num">+31,542</td><td class="num">31,542</td><td class="num">0</td><td class="num">0</td><td class="note-cell">مشتريات نشرة صغيرة مؤهَّلة (31,542 سهمًا، أكتوبر 2026) وفوقها برنامج شراء أسهم خزينة نشط مرتبط بتخفيض رأس المال (بيانات 2 و3 نوفمبر 2026؛ وسلسلة مكثفة في 2025). ملحوظة تدقيق: في 22 ديسمبر 2025 ظهر شراء وبيع متطابقان 51,469,614 سهمًا في اليوم نفسه — تحويل داخلي خارج النافذة.</td></tr>
+<tr><td><b>JUFO</b><br><small>جهينة للصناعات الغذائية</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-yellow">🟡 مختلط / جولات — لا إشارة</span></td><td class="num">+11,000</td><td class="num">19,000</td><td class="num">8,000</td><td class="num">7</td><td class="note-cell">جولات صغيرة متعاكسة في الجلسات نفسها (شراء وبيع بآلاف الأسهم) — كل المشتريات السبع مُلغاة بوجود بيوع معادِلة داخل ±30 يومًا. لا إشارة.</td></tr>
+<tr><td><b>HALN</b><br><small>إم إن تي تيك القابضة للاستثمارات المالية (MNT-Halan)</small> <span class="tag tag-red">لا توصيات بأمر الدكتور</span> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-yellow">🟡 مختلط / جولات — لا إشارة</span></td><td class="num">-7,903</td><td class="num">14,850</td><td class="num">22,753</td><td class="num">5</td><td class="note-cell">خمس مشتريات وخمس بيوع رمزية خلال 48 ساعة (23–24 نوفمبر) — جولات متعاكسة بلا اتجاه. تنبيه: الشركة ضمن قائمة «لا توصيات بأمر الدكتور» (إقراض ربوي) — التصنيف قياس فقط.</td></tr>
+<tr><td><b>RAYA</b><br><small>راية القابضة للاستثمارات المالية</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-11,963,967</td><td class="num">619,033</td><td class="num">12,583,000</td><td class="num">4</td><td class="note-cell">توزيع من مجموعة مرتبطة: بيوع 12,583,000 سهم (28 سبتمبر–3 نوفمبر) مقابل مشتريات داخلية 619,033 سهمًا كلها مُلغاة (بيوع أكبر منها داخل ±30 يومًا).</td></tr>
+<tr><td><b>PHDC</b><br><small>بالم هيلز للتعمير</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-1,064,500</td><td class="num">7,500</td><td class="num">1,072,000</td><td class="num">3</td><td class="note-cell">بيع داخلي متواصل طوال نوفمبر (1,072,000 سهم) تتخلله مشتريات رمزية (7,500 سهم) كلها مُلغاة كجولات.</td></tr>
+<tr><td><b>CRST</b><br><small>كرستمارك للمقاولات والتطوير العقاري</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-53,877,484</td><td class="num">43,638,628</td><td class="num">97,516,112</td><td class="num">5</td><td class="note-cell">أعنف تداول داخلي في السوق: شراء وبيع متطابقان 1,170,000 سهم في يوم واحد (19 أكتوبر)، وشراء 26,600,000 يقابله بيع 41,500,000 في 1 نوفمبر، ثم بيوع 54,846,112 سهمًا (16–22 نوفمبر). كل المشتريات الخمس مُلغاة؛ الصافي −53,877,484 سهمًا. (الشركة ردّت على استفسارات البورصة والرقابة المالية في 22 نوفمبر 2026.)</td></tr>
+<tr><td><b>EFIH</b><br><small>إي فاينانس للاستثمارات المالية والرقمية</small> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-11,924,427</td><td class="num">357,200</td><td class="num">12,281,627</td><td class="num">3</td><td class="note-cell">بيوع 12,281,627 سهمًا تشمل 10,623,676 سهمًا عبر نظام الإثابة والتحفيز (13 أغسطس). حتى بعد استبعاد بند الإثابة يبقى الصافي بيعيًا (−1,300,751) وتبقى المشتريات الثلاث كلها مُلغاة (شراء 13 أغسطس واجه بيوع اليوم نفسه؛ مشتريا أكتوبر واجهتهما بيوع 18–19 نوفمبر داخل +30 يومًا).</td></tr>
+<tr><td><b>COMI</b><br><small>البنك التجاري الدولي — مصر (CIB)</small> <span class="tag tag-yellow">تغطية جزئية</span> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-38,441</td><td class="num">0</td><td class="num">38,441</td><td class="num">0</td><td class="note-cell">تغطية جزئية (تقارير اليوم السابع اليومية فقط): بيوع داخلية صغيرة متكررة في نوفمبر (38,441 سهمًا موثقة) بلا شراء موثق في الجلسات نفسها. البنوك (عدا ADIB) خارج التوصيات بأمر الدكتور — التصنيف قياس فقط.</td></tr>
+<tr><td><b>SWDY</b><br><small>السويدي إليكتريك</small> <span class="tag tag-yellow">تغطية جزئية</span> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-red">🔴 صافي بيع داخلي — إشارة سلبية</span></td><td class="num">-141,466</td><td class="num">0</td><td class="num">141,466</td><td class="num">0</td><td class="note-cell">تغطية جزئية: عملية بيع داخلي واحدة موثقة في اللقطة (141,466 سهمًا، 6 أكتوبر 2026) ولا شراء موثق مقابلها. ملحوظة: عنوان تنبيه اللقطة الأصلي وصفها خطأً بأنها «شراء» بينما سطر التفاصيل نفسه يقول «▼ بيع» — اعتمدنا سطر التفاصيل.</td></tr>
+<tr><td><b>ADIB</b><br><small>مصرف أبوظبي الإسلامي — مصر</small> <span class="tag tag-yellow">تغطية جزئية</span> <span class="tag">تاريخ مبتور (10 عمليات)</span></td><td><span class="badge badge-green">🟢 صافي شراء داخلي — إشارة إيجابية</span></td><td class="num">+19</td><td class="num">19</td><td class="num">0</td><td class="num">0</td><td class="note-cell">تغطية جزئية: شراء وحيد موثق من مجموعة مرتبطة بحجم رمزي (19 سهمًا، 5 أغسطس 2026) — مؤهَّل شكليًا لكنه بلا وزن عملي. ADIB هو البنك الوحيد المستثنى من قاعدة «لا توصيات للبنوك».</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>⛔ سجل التدقيق — مشتريات أُلغيت بالقاعدة (بيوع معادِلة داخل ±30 يومًا)</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>التاريخ</th><th>السهم</th><th>كمية الشراء المُلغى</th><th>البيوع المعادِلة داخل ±30 يومًا</th><th>فئة المتعامل</th></tr></thead>
+    <tbody>
+<tr><td>2026-07-21</td><td><b>OLFI</b></td><td class="num">7,030,740</td><td class="num">41,092,220</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-07-21</td><td><b>OLFI</b></td><td class="num">7,030,740</td><td class="num">41,092,220</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-07-21</td><td><b>OLFI</b></td><td class="num">7,030,740</td><td class="num">41,092,220</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-08-13</td><td><b>EFIH</b></td><td class="num">330,000</td><td class="num">11,951,627</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-09-16</td><td><b>CCAP</b></td><td class="num">14,000</td><td class="num">43,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-09-30</td><td><b>RAYA</b></td><td class="num">18,783</td><td class="num">6,083,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-09-30</td><td><b>RAYA</b></td><td class="num">500,000</td><td class="num">6,083,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-06</td><td><b>CCAP</b></td><td class="num">15,000</td><td class="num">43,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-14</td><td><b>CCAP</b></td><td class="num">5,000</td><td class="num">43,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-15</td><td><b>CCAP</b></td><td class="num">16,000</td><td class="num">43,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-18</td><td><b>KORA</b></td><td class="num">134,300</td><td class="num">387,491,002</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-19</td><td><b>CRST</b></td><td class="num">1,170,000</td><td class="num">74,647,697</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-19</td><td><b>KORA</b></td><td class="num">211,250</td><td class="num">387,491,002</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-20</td><td><b>KORA</b></td><td class="num">65,200</td><td class="num">387,491,002</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-21</td><td><b>KORA</b></td><td class="num">48,000</td><td class="num">387,491,002</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-25</td><td><b>EFIH</b></td><td class="num">2,200</td><td class="num">325,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-25</td><td><b>KORA</b></td><td class="num">55,100</td><td class="num">387,491,002</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-27</td><td><b>EFIH</b></td><td class="num">25,000</td><td class="num">325,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-27</td><td><b>MCQE</b></td><td class="num">83,077</td><td class="num">231,540</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-10-29</td><td><b>RAYA</b></td><td class="num">250</td><td class="num">11,583,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-01</td><td><b>CRST</b></td><td class="num">26,600,000</td><td class="num">97,516,112</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-01</td><td><b>JUFO</b></td><td class="num">1,000</td><td class="num">8,000</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-02</td><td><b>CRST</b></td><td class="num">3,618,628</td><td class="num">97,516,112</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-02</td><td><b>RAYA</b></td><td class="num">100,000</td><td class="num">11,583,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-03</td><td><b>CRST</b></td><td class="num">4,000,000</td><td class="num">97,516,112</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-08</td><td><b>MCQE</b></td><td class="num">1,176</td><td class="num">168,332</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-15</td><td><b>CRST</b></td><td class="num">8,250,000</td><td class="num">97,516,112</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-19</td><td><b>PHDC</b></td><td class="num">3,000</td><td class="num">1,072,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-22</td><td><b>JUFO</b></td><td class="num">6,000</td><td class="num">8,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-23</td><td><b>HALN</b></td><td class="num">1,987</td><td class="num">22,753</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-23</td><td><b>HALN</b></td><td class="num">2,021</td><td class="num">22,753</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-23</td><td><b>JUFO</b></td><td class="num">1,500</td><td class="num">8,000</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-23</td><td><b>JUFO</b></td><td class="num">3,000</td><td class="num">8,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-23</td><td><b>PHDC</b></td><td class="num">2,000</td><td class="num">1,072,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>HALN</b></td><td class="num">10,000</td><td class="num">22,753</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>HALN</b></td><td class="num">153</td><td class="num">22,753</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>HALN</b></td><td class="num">689</td><td class="num">22,753</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>JUFO</b></td><td class="num">1,500</td><td class="num">8,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>JUFO</b></td><td class="num">2,000</td><td class="num">8,000</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-24</td><td><b>JUFO</b></td><td class="num">4,000</td><td class="num">8,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-24</td><td><b>PHDC</b></td><td class="num">2,500</td><td class="num">1,072,000</td><td>مجلس إدارة / داخلي</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h2>◐ مشتريات معوَّضة جزئيًا (بيوع أصغر داخل النافذة — تُحتسب بالصافي وتُعلَّم)</h2>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>التاريخ</th><th>السهم</th><th>كمية الشراء</th><th>البيوع داخل ±30 يومًا</th><th>فئة المتعامل</th></tr></thead>
+    <tbody>
+<tr><td>2026-07-20</td><td><b>TMGH</b></td><td class="num">40,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-07-21</td><td><b>TMGH</b></td><td class="num">292,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-07-22</td><td><b>TMGH</b></td><td class="num">200,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-07-26</td><td><b>TMGH</b></td><td class="num">196,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-08-02</td><td><b>TMGH</b></td><td class="num">250,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-08-04</td><td><b>TMGH</b></td><td class="num">570,000</td><td class="num">10,000</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-09-16</td><td><b>CCAP</b></td><td class="num">44,000</td><td class="num">43,000</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-10-26</td><td><b>MCQE</b></td><td class="num">700,000</td><td class="num">231,540</td><td>مجلس إدارة / داخلي</td></tr>
+<tr><td>2026-11-04</td><td><b>FWRY</b></td><td class="num">90,946</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-08</td><td><b>FWRY</b></td><td class="num">100,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-16</td><td><b>FWRY</b></td><td class="num">1,500,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-16</td><td><b>FWRY</b></td><td class="num">200,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-17</td><td><b>FWRY</b></td><td class="num">44,200</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-18</td><td><b>FWRY</b></td><td class="num">292,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-19</td><td><b>FWRY</b></td><td class="num">185,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-19</td><td><b>FWRY</b></td><td class="num">800,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+<tr><td>2026-11-24</td><td><b>FWRY</b></td><td class="num">61,000</td><td class="num">20,228</td><td>مجموعة مرتبطة</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <footer>
+    <p><b>المصادر:</b> نشرة البورصة المصرية اليومية (جدول تعاملات الداخليين والمساهمين الرئيسيين والمجموعات المرتبطة) كما يعيد نشرها موقع esthmr في صفحات الشركات — وكل عملية مرتبطة بنشرتها الرسمية؛ وتقارير اليوم السابع اليومية لعمليات جلسة 25 نوفمبر 2026 التي لم تكن قد أُدرجت بعد؛ ولقطة بيانات 28 نوفمبر 2026 لنقطتي SWDY وADIB (تغطية جزئية مُعلَّمة).</p>
+    <ul>
+      <li>العرض العام للمصدر يُظهر أحدث 10 عمليات لكل شركة — الأسهم ذات التاريخ المبتور مُعلَّمة في البطاقات، وقد توجد عمليات أقدم داخل النافذة لم تُسترجع.</li>
+      <li>كميات تنفيذ أسهم الخزينة وأسعار تنفيذ العمليات غير منشورة في الصيغة المتاحة — لم تُخترع أي أرقام.</li>
+      <li>نشرة البورصة تُفصح عن صفة المتعامل (مجلس إدارة/داخلي، مجموعة مرتبطة، مساهم رئيسي) لا اسمه.</li>
+      <li>هذه الصفحة قياس موثّق لتعاملات الداخليين وفق قاعدة الدكتور، وليست توصية شراء أو بيع. الأسهم المُعلَّمة «لا توصيات بأمر الدكتور» تبقى خارج أي توصية مهما كان تصنيف تعاملاتها.</li>
+    </ul>
+    <p>آخر تحديث للبيانات: 29 نوفمبر 2026 · تُحدَّث مع كل نشرة بورصة جديدة.</p>
+  </footer>
+</div>
+</body>
+</html>
