@@ -1,0 +1,543 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-11-29 13:32 UTC",
+    "snapshot_date": "2026-11-17",
+    "snapshot_source": "صفحة «متابعة محفظتي اليومية» (claude.ai artifact) — لقطة 17 نوفمبر 2026",
+    "weights_source": "data/data.json (تحديث المحفظة المعتاد)",
+    "weights_generated_at_utc": "2026-11-28 19:29 UTC",
+    "stale_warning": true,
+    "stale_text": "اللقطة دي بتاريخ 17 نوفمبر 2026 والصفحة الأصلية توقفت عن التحديث اليومي — المستويات تاريخية ولازم تتراجع على الشارت قبل أي قرار.",
+    "privacy": "نسب مئوية فقط — لا توجد أي قيم بالجنيه أو كميات أو تكاليف شراء في هذا الملف.",
+    "recommendation_filter": "الفحص والقياس بيشمل كل الأسهم — البنوك وشركات الإقراض الربوي داخلين في الإحصاءات والحالات والمستويات. الاستبعاد في التوصيات بس: أي بنك (ما عدا مصرف أبوظبي الإسلامي ADIB) وأي شركة إقراض/تمويل ربوي سمّاها الدكتور (FWRY وMNT) بتتعلم «لا توصيات بأمر الدكتور» بدل أي إجراء.",
+    "disclaimer": "تحليل للمساعدة مش نصيحة مالية مضمونة — الإشارات مبنية على قواعد، والتنفيذ قرار صاحب المحفظة.",
+    "audit_ref": "TASK3-AUDIT-REPORT-2026-11-29.md"
+  },
+  "regime": {
+    "as_of": "2026-11-17",
+    "ten_day_sum_bn": -0.98,
+    "ten_day_sum_label": "صافي المؤسسات المصرية آخر 10 أيام تداول (مليار جنيه — بيانات سوق من سيجما كابيتال)",
+    "state_label": "النطاق العادي — فوق عتبة التصعيد الأولى",
+    "cash_target_pct": 20,
+    "thresholds": [
+      {
+        "level_bn": -1.4,
+        "action": "رفع الكاش المستهدف إلى 35%",
+        "status": "عتبة غير مُعايَرة إحصائيًا — بديل مؤقت لحين حساب النسب المئوية من تاريخ سيجما"
+      },
+      {
+        "level_bn": -3.0,
+        "action": "رفع الكاش المستهدف إلى 50% وإيقاف الشراء الجديد",
+        "status": "عتبة غير مُعايَرة إحصائيًا — بديل مؤقت لحين حساب النسب المئوية من تاريخ سيجما"
+      }
+    ],
+    "second_batch_rule": "الدفعة التانية مسموحة لما المؤسسات المصرية تبقى صافي شراء 3 أيام ورا بعض",
+    "note": "تدفقات المؤسسات أداة لضبط حجم المخاطرة والكاش المستهدف فقط — مش إشارة شراء أو بيع. ده استنتاج التدقيق، ومتفق مع خلاصة الصفحة الأصلية نفسها.",
+    "cash_current_pct": 0.48
+  },
+  "validated_benchmark": {
+    "source": "السجل الحقيقي على ثاندر X — تدقيق 28 نوفمبر 2026 (دي الإحصائية الوحيدة المُدققة)",
+    "completed_trades": 31,
+    "win_rate_pct": 45.16,
+    "profit_factor": 1.99,
+    "expectancy_r": 0.54,
+    "reward_risk": 2.41,
+    "note": "أرقام الباكتيست في الصفحة الأصلية (معامل ربح 3.5–8) غير مُتحقق منها: عينة صغيرة، اختيار أفضل النتائج، من غير انزلاق سعري ولا اختبار خارج العينة."
+  },
+  "stocks": [
+    {
+      "symbol": "POUL",
+      "company_name": "القاهرة للدواجن POUL",
+      "weight_pct": 16.27,
+      "pnl_pct": -31.65,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أحمر",
+        "state_1d": "أصفر — RSI 23 (تشبع بيع)",
+        "colour_page": "أصفر",
+        "colour_rule": "أحمر",
+        "action": "خفّف لحد 12% على أول ارتداد",
+        "sell_zone": [
+          8.2,
+          8.25
+        ],
+        "exit_level": 7.45,
+        "emergency_stop": null,
+        "tp1": 8.57,
+        "tp2": 9.5,
+        "audit_note": "لون الصفحة (أصفر) مخالف لقواعدها: الـ4 ساعات أحمر يعني أحمر. ملحوظة الكوبون 1.90 موثّقة وصحيحة (الخسارة المعدّلة ≈ −5.3%). الوزن فوق حد 12%."
+      },
+      "levels_status": "تم كسر مستوى الخروج",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "VLMRA",
+      "company_name": "فالمور القابضة للاستثمار VLMRA",
+      "weight_pct": 11.47,
+      "pnl_pct": -19.6,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أحمر",
+        "state_1d": "أحمر",
+        "colour_page": "أحمر",
+        "colour_rule": "أحمر",
+        "action": "بيع على أول ارتداد",
+        "sell_zone": [
+          24.7,
+          24.8
+        ],
+        "exit_level": 23.0,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "صياغة الخروج «فورًا تحت 23.00» لحظية وتخالف قاعدة القرار على الإقفال الساعة 14:15. لا يوجد وقف طوارئ مذكور."
+      },
+      "levels_status": "منطقة البيع على الارتداد اتوصلت لها واتعدّت",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "KORA_r1",
+      "company_name": "قرة لمشروعات الطاقة والاستثمار KORA",
+      "weight_pct": 10.96,
+      "pnl_pct": -15.32,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "OLFI",
+      "company_name": "عبور لاند للصناعات الغذائية OLFI",
+      "weight_pct": 10.28,
+      "pnl_pct": -11.56,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أخضر",
+        "state_4h": "أخضر",
+        "state_1d": "أصفر — تحت المتوسط",
+        "colour_page": "أخضر",
+        "colour_rule": "أخضر",
+        "action": "احتفظ — النظام شغال (شراء من 8 نوفمبر)",
+        "sell_zone": null,
+        "exit_level": 19.55,
+        "emergency_stop": 19.15,
+        "tp1": 21.25,
+        "tp2": 22.8,
+        "audit_note": "الكارت الوحيد المطابق تمامًا لقواعد الصفحة وألوانها، وبه وقف طوارئ كما يتطلب النظام."
+      },
+      "levels_status": "المستويات سليمة",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "TMGH",
+      "company_name": "مجموعة طلعت مصطفى TMGH",
+      "weight_pct": 8.11,
+      "pnl_pct": -15.13,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أصفر",
+        "state_4h": "أصفر — على الحافة",
+        "state_1d": "أحمر",
+        "colour_page": "أحمر",
+        "colour_rule": "أصفر",
+        "action": "بيع لو قفل تحت 81.40 — أو على ارتداد",
+        "sell_zone": [
+          84.2,
+          84.7
+        ],
+        "exit_level": 81.4,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "لون الصفحة (أحمر) مخالف لقواعدها: الـ4 ساعات على الحافة والمستوى لم يُكسر وقتها — يعني أصفر. لا يوجد وقف طوارئ مذكور."
+      },
+      "levels_status": "تم كسر مستوى الخروج",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "EGAL",
+      "company_name": "مصر للالومنيوم EGAL",
+      "weight_pct": 7.11,
+      "pnl_pct": -16.92,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أخضر",
+        "state_1d": "أصفر",
+        "colour_page": "أصفر",
+        "colour_rule": "أصفر",
+        "action": "احتفظ بحذر — للكوبون طول ما فوق 305",
+        "sell_zone": null,
+        "exit_level": 305,
+        "emergency_stop": 298,
+        "tp1": 329.5,
+        "tp2": 334,
+        "audit_note": "اللون مطابق، لكن الإجراء (الاحتفاظ رغم إشارة بيع على الساعة) تجاوزٌ لقاعدة الخروج المكتوبة وسببه الكوبون — استثناء غير موجود في القواعد. الأهداف غير معدّلة بكوبون ~16 جنيهًا."
+      },
+      "levels_status": "تم كسر وقف الطوارئ",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "RMDA",
+      "company_name": "العاشر من رمضان للصناعات الدوائية والمستحضرات تشخيصية-راميدا RMDA",
+      "weight_pct": 6.82,
+      "pnl_pct": -18.89,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أخضر",
+        "state_1d": "أصفر",
+        "colour_page": "أصفر",
+        "colour_rule": "أصفر",
+        "action": "تحذير بيع — استنى تأكيد الـ4 ساعات",
+        "sell_zone": [
+          5.4,
+          5.45
+        ],
+        "exit_level": 5.15,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "نفس نمط إشارة EGAL لكن بإجراء مختلف (تحذير بدل احتفاظ) — قاعدة الخروج مطبقة بثلاث طرق مختلفة في نفس الصفحة. لا يوجد وقف طوارئ مذكور."
+      },
+      "levels_status": "تم كسر مستوى الخروج",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "CLHO",
+      "company_name": "شركة مستشفى كليوباترا CLHO",
+      "weight_pct": 5.3,
+      "pnl_pct": -6.75,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أخضر",
+        "state_1d": "أصفر",
+        "colour_page": "أصفر",
+        "colour_rule": "أصفر",
+        "action": "تحذير بيع — استنى تأكيد الـ4 ساعات",
+        "sell_zone": null,
+        "exit_level": 13.55,
+        "emergency_stop": null,
+        "tp1": 14.4,
+        "tp2": 15.15,
+        "audit_note": "لا يوجد وقف طوارئ مذكور رغم أن النظام يعرّفه كجزء منه."
+      },
+      "levels_status": "المستويات سليمة",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "MCQE",
+      "company_name": "مصر قنا للأسمنت MCQE",
+      "weight_pct": 4.47,
+      "pnl_pct": -14.4,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": "أحمر",
+        "state_4h": "أخضر",
+        "state_1d": "أصفر",
+        "colour_page": "أصفر",
+        "colour_rule": "أصفر",
+        "action": "تحذير بيع — السعر على خط الـ4 ساعات",
+        "sell_zone": null,
+        "exit_level": 177.5,
+        "emergency_stop": null,
+        "tp1": 193.7,
+        "tp2": 205,
+        "audit_note": "الكارت يعرض أهداف صعود على سهم إجراؤه تحذير بيع — الأهداف لا معنى لها على كارت خروج. لا يوجد وقف طوارئ مذكور."
+      },
+      "levels_status": "تم كسر مستوى الخروج",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "ISPH",
+      "company_name": "ابن سينا فارما ISPH",
+      "weight_pct": 3.1,
+      "pnl_pct": -16.48,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "CMS",
+      "company_name": "CMS",
+      "weight_pct": 2.28,
+      "pnl_pct": -7.37,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "BWA",
+      "company_name": "BWA",
+      "weight_pct": 2.26,
+      "pnl_pct": -8.11,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "MPCI",
+      "company_name": "ممفيس للادوية والصناعات الكيماوية MPCI",
+      "weight_pct": 2.16,
+      "pnl_pct": -18.73,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "CIRA",
+      "company_name": "القاهرة للاستثمار والتنمية العقاريه سيرا للتعليم CIRA",
+      "weight_pct": 2.07,
+      "pnl_pct": -5.65,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "MFPC",
+      "company_name": "مصر لإنتاج الأسمدة ش م م (موبكو) MFPC",
+      "weight_pct": 1.99,
+      "pnl_pct": -19.48,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": null,
+        "state_4h": "أحمر",
+        "state_1d": null,
+        "colour_page": "أحمر",
+        "colour_rule": "أحمر",
+        "action": "بيع على ارتداد (سطر مختصر في الصفحة)",
+        "sell_zone": [
+          40.8,
+          41.0
+        ],
+        "exit_level": null,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "سطر مختصر فقط في الصفحة — بلا كارت كامل ولا وقف طوارئ."
+      },
+      "levels_status": "لا توجد مستويات خروج مذكورة في الصفحة",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "MICH",
+      "company_name": "مصر لصناعة الكيماويات MICH",
+      "weight_pct": 1.88,
+      "pnl_pct": 0.36,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "AMOC",
+      "company_name": "الاسكندرية للزيوت المعدنية (أموك) AMOC",
+      "weight_pct": 1.67,
+      "pnl_pct": -12.1,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": null,
+        "state_4h": null,
+        "state_1d": null,
+        "colour_page": "أصفر",
+        "colour_rule": "أصفر",
+        "action": "سيجما: بيع قرب 14 — إقفال 4 ساعات فوق 13.85 يحوّله أخضر",
+        "sell_zone": null,
+        "exit_level": 13.05,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "سطر مختصر فقط في الصفحة. الوقف المذكور 13.05 منسوب لسيجما لا لقواعد النظام."
+      },
+      "levels_status": "تم كسر مستوى الخروج",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "CERA",
+      "company_name": "العربية للخزف سيراميكا -ريماس CERA",
+      "weight_pct": 1.12,
+      "pnl_pct": -31.81,
+      "covered_by_page": true,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "snapshot": {
+        "state_1h": null,
+        "state_4h": null,
+        "state_1d": null,
+        "colour_page": null,
+        "colour_rule": null,
+        "action": "متابعة — يوجد أمر بيع مفتوح عند 1.12",
+        "sell_zone": null,
+        "exit_level": null,
+        "emergency_stop": null,
+        "tp1": null,
+        "tp2": null,
+        "audit_note": "الصفحة ذكرت أمر البيع المفتوح عند 1.12 بصورة صحيحة (موثّق في تدقيق حساب ثاندر X بتاريخ 28 نوفمبر 2026). الأمر لم يُمسّ في أي مرحلة."
+      },
+      "levels_status": "لا توجد مستويات خروج مذكورة في الصفحة",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "KORA",
+      "company_name": "قرة لمشروعات الطاقة والاستثمار KORA",
+      "weight_pct": 0.63,
+      "pnl_pct": -74.16,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "ETEL",
+      "company_name": "المصرية للاتصالات ETEL",
+      "weight_pct": 0.03,
+      "pnl_pct": -0.29,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "ORHD",
+      "company_name": "اوراسكوم للتنمية مصر ORHD",
+      "weight_pct": 0.0,
+      "pnl_pct": -17.52,
+      "covered_by_page": false,
+      "stats": {
+        "status": "insufficient_data",
+        "label": "بيانات غير كافية — لا توجد إحصاءات مُدققة لهذا السهم (الباكتيست الأصلي لم يُسلّم سجل صفقاته)"
+      },
+      "levels_status": "غير مُغطى بالصفحة الأصلية — لا حالة ولا مستويات",
+      "no_recommendations": false
+    }
+  ],
+  "buy_candidates": [
+    {
+      "symbol": "ETEL",
+      "company_name": "المصرية للاتصالات",
+      "entry_zone": [
+        139,
+        136
+      ],
+      "alert_level": 135,
+      "stop": 131,
+      "tp1": 147,
+      "tp2": 152,
+      "rr_tp1_batch1": 1.0,
+      "rr_tp1_blended": 1.46,
+      "rr_tp2_blended": 2.23,
+      "audit_note": "العائد للمخاطرة للهدف الأول في الدفعة الأولى 1.00 — أقل من حد 1.5 في القواعد المصححة. السعر أغلق 135.90 يوم 27 نوفمبر (عدّى سلم الشراء) ولم يُبنَ مركز.",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "EFID",
+      "company_name": "إيديتا للصناعات الغذائية",
+      "entry_zone": [
+        20.4,
+        19.9
+      ],
+      "alert_level": 19.5,
+      "stop": 18.9,
+      "tp1": 21.4,
+      "tp2": 22.5,
+      "rr_tp1_batch1": 0.67,
+      "rr_tp1_blended": 1.0,
+      "rr_tp2_blended": 1.88,
+      "audit_note": "أضعف هندسة على الصفحة: العائد للمخاطرة 0.67 في الدفعة الأولى، وتوقّعها عند نسبة نجاح صاحب المحفظة الحقيقية سالب (−0.08R) قبل الانزلاق السعري.",
+      "no_recommendations": false
+    },
+    {
+      "symbol": "SWDY",
+      "company_name": "السويدي إليكتريك",
+      "entry_zone": [
+        118,
+        116.5
+      ],
+      "alert_level": 115.5,
+      "stop": 113,
+      "tp1": 123.5,
+      "tp2": 128,
+      "rr_tp1_batch1": 1.1,
+      "rr_tp1_blended": 1.47,
+      "rr_tp2_blended": 2.53,
+      "audit_note": "أفضل التلاتة هندسة، لكنه برضه أقل من حد 1.5 في الدفعة الأولى.",
+      "no_recommendations": false
+    }
+  ]
+}
