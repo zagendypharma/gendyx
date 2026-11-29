@@ -472,6 +472,21 @@
     white-space: normal; /* wraps cleanly to 2 lines; never ellipsis-truncate */
     word-break: break-word;
   }
+  .wbar {
+    width: 100%;
+    min-width: 90px;
+    height: 9px;
+    background: rgba(148, 163, 184, 0.18);
+    border-radius: 999px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .wbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0EA5E9, #38BDF8);
+    border-radius: 999px;
+    min-width: 4px;
+  }
   .sc-chips-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1090,7 +1105,7 @@
               <tr>
                 <th>السهم</th>
                 <th>النوع / القطاع</th>
-                <th>الوزن النسبي</th>
+                <th>الوزن النسبي (طول الشريط يعبر عن الحجم)</th>
                 <th>الربح/الخسارة %</th>
                 <th>الإجراء والتوجيه</th>
                 <th>تقييم الأمان</th>
@@ -1422,7 +1437,7 @@
       const tr = document.createElement('tr');
       tr.innerHTML = `
         <td data-label="السهم">${v.name} (${v.symbol})</td>
-        <td data-label="الوزن الحالي" style="font-weight:800; color:var(--status-red);">${v.weight_pct}%</td>
+        <td data-label="الوزن الحالي" style="font-weight:800; color:var(--status-red);">${v.weight_pct}%${weightBarHTML(v.weight_pct)}</td>
         <td data-label="الحد المسموح">10.0%</td>
         <td data-label="نسبة التجاوز">+${v.excess_pct}%</td>
         <td data-label="الإجراء"><span class="badge badge-red">⚠ تنبيه — تخفيف المركز</span></td>
@@ -1463,7 +1478,7 @@
       tr.innerHTML = `
         <td data-label="السهم"><strong>${h.company_name || h.symbol}</strong> <span style="font-size:12px; color:var(--muted);">${h.symbol}</span></td>
         <td data-label="النوع / القطاع">${h.sector || h.type || 'سوق مصري'}</td>
-        <td data-label="الوزن النسبي" style="font-weight:800; font-size:16px; color:#38BDF8;">${(h.weight_pct || 0).toFixed(2)}%</td>
+        <td data-label="الوزن النسبي" style="font-weight:800; font-size:16px; color:#38BDF8;">${(h.weight_pct || 0).toFixed(2)}%${weightBarHTML(h.weight_pct)}</td>
         <td data-label="الربح/الخسارة" style="font-weight:700; color:${pnlColor};">${pnlSign}${pnl.toFixed(2)}%</td>
         <td data-label="الإجراء والتوجيه" style="font-size:13.5px;">${h.action || h.guidance || 'احتفاظ'}</td>
         <td data-label="تقييم الأمان"><span class="badge ${bColor}">${h.traffic_badge || '🟢 مناسب'}</span></td>
@@ -1640,6 +1655,13 @@
     invalidation_condition: "كسر مستوى — أو إغلاق أدنى قاع نطاق الانتظار —.",
     expiry_date: "صلاحية المراقبة مستمرة حتى تحقق الهدف — أو تفعيل الوقف."
   };
+
+  function weightBarHTML(pct) {
+    const p = pct || 0;
+    const maxW = Math.max(1, ...(((APP_DATA && APP_DATA.holdings) || []).map(x => x.weight_pct || 0)));
+    const w = Math.max(2, Math.min(100, (p / maxW) * 100));
+    return `<div class="wbar" role="img" aria-label="وزن السهم في المحفظة ${p}%"><div class="wbar-fill" style="width:${w.toFixed(1)}%"></div></div>`;
+  }
 
   function createRedesignedStockCard(c, isAMES = false) {
     const card = document.createElement('div');
