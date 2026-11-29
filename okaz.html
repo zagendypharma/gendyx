@@ -83,6 +83,8 @@
   .warn-box { background: rgba(251, 191, 36, 0.10); border: 1px solid var(--status-yellow-border); border-radius: 16px; padding: 14px 20px; margin-top: 16px; }
   .warn-box b { color: var(--status-yellow); }
   .score-big { font-size: 20px; font-weight: 900; color: var(--nav-accent); }
+  tr.pick-row td { background: var(--status-green-bg); }
+  tr.pick-row td:first-child { box-shadow: inset -4px 0 0 var(--status-green); font-weight: 900; }
   .method-list { margin: 8px 0 0; padding-inline-start: 20px; }
   .method-list li { margin-bottom: 5px; }
 </style>
@@ -125,6 +127,132 @@
     <span class="chip">مستبعدة بالفيتو: <b>19</b></span>
     <span class="chip">بوابة السيولة: قيمة تداول وسيطة ≥ <b>1,000,000</b> ج/يوم</span>
   </div>
+
+  <h2>📋 القائمة الكاملة — كل الأسهم مرتبة تنازليًا من الأفضل للأوحش (119 سهمًا)</h2>
+  <p class="note">كل الأسهم المسجّلة مرتبة بنقاط مطابقة النمط من الأعلى للأدنى. الصفوف المظللة بالأخضر هي الأسهم المطابقة للنمط (≥ 3.5) وتفاصيل بطاقاتها بالأسفل، وعلامة «⛔ فيتو» تعني مستبعدًا بفيتو الدفع الفردي المنهك مهما بلغت نقاطه.</p>
+  <table>
+    <tr><th>#</th><th>السهم</th><th>الشركة</th><th>النقاط /5</th><th>الحالة</th><th>الداخليون</th><th>قاعدة الدكتور</th><th>آخر إغلاق (ج)</th><th>التاريخ</th><th>قيمة تداول وسيطة (ج)</th></tr>
+<tr class="pick-row"><td>1</td><td><b>IEEC</b></td><td>المشروعات الصناعية والهندسية</td><td><b>4.0</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.79</td><td>2026-11-10</td><td>28,810,152</td></tr>
+<tr class="pick-row"><td>2</td><td><b>PHAR</b></td><td>إيبيكو للأدوية</td><td><b>4.0</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>110.50</td><td>2026-11-10</td><td>52,465,510</td></tr>
+<tr class="pick-row"><td>3</td><td><b>OIH</b></td><td>أوراسكوم للاستثمار القابضة</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.78</td><td>2026-11-10</td><td>43,665,035</td></tr>
+<tr class="pick-row"><td>4</td><td><b>RMDA</b></td><td>راميدا للأدوية</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>5.65</td><td>2026-11-10</td><td>28,486,640</td></tr>
+<tr class="pick-row"><td>5</td><td><b>UEGC</b></td><td>الصعيد العامة للمقاولات والاستثمار العقاري</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.57</td><td>2026-11-10</td><td>28,507,160</td></tr>
+<tr><td>6</td><td><b>ALCN</b></td><td>الإسكندرية لتداول الحاويات والبضائع</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>33.00</td><td>2026-11-10</td><td>13,184,900</td></tr>
+<tr><td>7</td><td><b>ASPI</b></td><td>أسباير كابيتال القابضة</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>0.35</td><td>2026-11-10</td><td>18,020,399</td></tr>
+<tr><td>8</td><td><b>ATQA</b></td><td>مصر الوطنية للصلب (عتاقة)</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>10.28</td><td>2026-11-10</td><td>48,186,090</td></tr>
+<tr><td>9</td><td><b>BTFH</b></td><td>بلتون القابضة</td><td><b>3.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>2.45</td><td>2026-11-10</td><td>94,942,530</td></tr>
+<tr><td>10</td><td><b>CRST</b></td><td>كريست مارك للمقاولات والتطوير العقاري</td><td><b>3.0</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>3.13</td><td>2026-11-10</td><td>246,699,360</td></tr>
+<tr><td>11</td><td><b>DAPH</b></td><td>التنمية والاستشارات الهندسية</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>90.18</td><td>2026-11-10</td><td>23,738,000</td></tr>
+<tr><td>12</td><td><b>EMFD</b></td><td>إعمار مصر للتنمية</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>12.60</td><td>2026-11-10</td><td>40,930,905</td></tr>
+<tr><td>13</td><td><b>GGCC</b></td><td>الجيزة العامة للمقاولات والاستثمار العقاري</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.59</td><td>2026-11-10</td><td>14,034,835</td></tr>
+<tr><td>14</td><td><b>JUFO</b></td><td>جهينة للصناعات الغذائية</td><td><b>3.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-yellow">تعاملات داخليين مختلطة — لا إشارة</span></td><td></td><td>24.95</td><td>2026-11-10</td><td>17,453,000</td></tr>
+<tr><td>15</td><td><b>PHDC</b></td><td>بالم هيلز للتعمير</td><td><b>3.0</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>12.14</td><td>2026-11-10</td><td>85,475,945</td></tr>
+<tr><td>16</td><td><b>SKPC</b></td><td>سيدي كرير للبتروكيماويات</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>15.21</td><td>2026-11-10</td><td>49,552,000</td></tr>
+<tr><td>17</td><td><b>SPMD</b></td><td>سبيد ميديكال</td><td><b>3.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.36</td><td>2026-11-10</td><td>9,514,694</td></tr>
+<tr><td>18</td><td><b>TAQA</b></td><td>طاقة عربية</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>15.00</td><td>2026-11-10</td><td>24,083,940</td></tr>
+<tr><td>19</td><td><b>VALU</b></td><td>يو للتمويل الاستهلاكي (فاليو)</td><td><b>3.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>10.07</td><td>2026-11-10</td><td>20,326,540</td></tr>
+<tr><td>20</td><td><b>AALR</b></td><td>العامة لاستصلاح الأراضي والتنمية والتعمير</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>248.23</td><td>2026-11-10</td><td>6,883,410</td></tr>
+<tr><td>21</td><td><b>AMER</b></td><td>مجموعة عامر القابضة</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>4.62</td><td>2026-11-10</td><td>50,896,100</td></tr>
+<tr><td>22</td><td><b>BIOC</b></td><td>جلاكسو سميثكلاين</td><td><b>2.5</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>384.76</td><td>2026-11-10</td><td>103,603,260</td></tr>
+<tr><td>23</td><td><b>COPR</b></td><td>كوبر للاستثمار التجاري والتنمية العقارية</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.44</td><td>2026-11-10</td><td>14,121,290</td></tr>
+<tr><td>24</td><td><b>HELI</b></td><td>مصر الجديدة للإسكان والتعمير</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.00</td><td>2026-11-10</td><td>66,486,390</td></tr>
+<tr><td>25</td><td><b>HRHO</b></td><td>إي إف جي القابضة (هيرميس)</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>25.61</td><td>2026-11-10</td><td>56,909,500</td></tr>
+<tr><td>26</td><td><b>ISMQ</b></td><td>الحديد والصلب للمناجم والمحاجر</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.59</td><td>2026-11-10</td><td>14,568,300</td></tr>
+<tr><td>27</td><td><b>KRDI</b></td><td>نهر الخير للتنمية والاستثمار الزراعي</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.36</td><td>2026-11-10</td><td>27,289,133</td></tr>
+<tr><td>28</td><td><b>LUTS</b></td><td>لوتس للتنمية والاستثمار الزراعي</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.78</td><td>2026-11-10</td><td>60,365,586</td></tr>
+<tr><td>29</td><td><b>MASR</b></td><td>مدينة مصر للإسكان والتعمير</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.05</td><td>2026-11-10</td><td>40,937,470</td></tr>
+<tr><td>30</td><td><b>MCRO</b></td><td>ماكرو جروب للمستحضرات الطبية</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.42</td><td>2026-11-10</td><td>46,546,650</td></tr>
+<tr><td>31</td><td><b>MPCI</b></td><td>ممفيس للأدوية</td><td><b>2.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>341.05</td><td>2026-11-10</td><td>93,780,000</td></tr>
+<tr><td>32</td><td><b>MTIE</b></td><td>إم إم جروب للصناعة والتجارة العالمية</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.50</td><td>2026-11-10</td><td>15,702,730</td></tr>
+<tr><td>33</td><td><b>NIPH</b></td><td>النيل للأدوية</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>306.00</td><td>2026-11-10</td><td>121,092,050</td></tr>
+<tr><td>34</td><td><b>RUBX</b></td><td>روبكس للبلاستيك</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>14.05</td><td>2026-11-10</td><td>66,947,960</td></tr>
+<tr><td>35</td><td><b>SCEM</b></td><td>أسمنت سيناء</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>98.85</td><td>2026-11-10</td><td>36,274,995</td></tr>
+<tr><td>36</td><td><b>TALM</b></td><td>تعليم لخدمات الإدارة</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>20.81</td><td>2026-11-10</td><td>19,937,235</td></tr>
+<tr><td>37</td><td><b>TYCN</b></td><td>تايكون القابضة للاستثمارات المالية</td><td><b>2.5</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>14.05</td><td>2026-11-10</td><td>3,229,915</td></tr>
+<tr><td>38</td><td><b>ZMID</b></td><td>زهراء المعادي للاستثمار والتعمير</td><td><b>2.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.15</td><td>2026-11-10</td><td>76,448,345</td></tr>
+<tr><td>39</td><td><b>ACAMD</b></td><td>العربية لإدارة وتطوير الأصول</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>2.05</td><td>2026-11-10</td><td>44,078,640</td></tr>
+<tr><td>40</td><td><b>AJWA</b></td><td>أجواء للصناعات الغذائية</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>267.01</td><td>2026-11-10</td><td>28,479,655</td></tr>
+<tr><td>41</td><td><b>AMIA</b></td><td>الملتقى العربي للاستثمارات</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>17.99</td><td>2026-11-10</td><td>11,567,815</td></tr>
+<tr><td>42</td><td><b>ARAB</b></td><td>المطورون العرب القابضة</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.26</td><td>2026-11-10</td><td>91,732,035</td></tr>
+<tr><td>43</td><td><b>ARCC</b></td><td>العربية للأسمنت</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>70.00</td><td>2026-11-10</td><td>24,822,150</td></tr>
+<tr><td>44</td><td><b>CAED</b></td><td>القاهرة للخدمات التعليمية</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>108.00</td><td>2026-11-10</td><td>9,098,865</td></tr>
+<tr><td>45</td><td><b>CCAP</b></td><td>القلعة للاستثمارات المالية</td><td><b>2.0</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>6.10</td><td>2026-11-10</td><td>430,657,840</td></tr>
+<tr><td>46</td><td><b>CLHO</b></td><td>مستشفى كليوباترا</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>14.87</td><td>2026-11-10</td><td>28,379,910</td></tr>
+<tr><td>47</td><td><b>EFIC</b></td><td>المالية والصناعية المصرية</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>172.80</td><td>2026-11-10</td><td>22,795,770</td></tr>
+<tr><td>48</td><td><b>EFID</b></td><td>إيديتا للصناعات الغذائية</td><td><b>2.0</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>20.15</td><td>2026-11-10</td><td>35,369,950</td></tr>
+<tr><td>49</td><td><b>ELSH</b></td><td>الشمس للإسكان والتعمير</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>11.45</td><td>2026-11-10</td><td>15,236,665</td></tr>
+<tr><td>50</td><td><b>ENGC</b></td><td>الصناعات الهندسية المعمارية للإنشاء والتعمير (إيكون)</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>41.01</td><td>2026-11-10</td><td>8,340,430</td></tr>
+<tr><td>51</td><td><b>FWRY</b></td><td>فوري</td><td><b>2.0</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>18.28</td><td>2026-11-10</td><td>106,202,280</td></tr>
+<tr><td>52</td><td><b>KZPC</b></td><td>كفر الزيات للمبيدات</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>14.20</td><td>2026-11-10</td><td>6,197,700</td></tr>
+<tr><td>53</td><td><b>LCSW</b></td><td>ليسيكو مصر</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>39.40</td><td>2026-11-10</td><td>21,209,325</td></tr>
+<tr><td>54</td><td><b>MAAL</b></td><td>مرسيليا المصرية الخليجية للاستثمار العقاري</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>7.13</td><td>2026-11-10</td><td>11,342,640</td></tr>
+<tr><td>55</td><td><b>MEPA</b></td><td>العبوات الطبية</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.47</td><td>2026-11-10</td><td>8,601,300</td></tr>
+<tr><td>56</td><td><b>MICH</b></td><td>مصر لصناعة الكيماويات</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>45.12</td><td>2026-11-10</td><td>6,309,505</td></tr>
+<tr><td>57</td><td><b>MPRC</b></td><td>مدينة الإنتاج الإعلامي</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>38.95</td><td>2026-11-10</td><td>14,141,800</td></tr>
+<tr><td>58</td><td><b>PRCL</b></td><td>العامة لمنتجات الخزف والصيني (شيني)</td><td><b>2.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>22.40</td><td>2026-11-10</td><td>11,289,310</td></tr>
+<tr><td>59</td><td><b>RAYA</b></td><td>راية القابضة للاستثمارات المالية</td><td><b>2.0</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>6.18</td><td>2026-11-10</td><td>20,302,995</td></tr>
+<tr><td>60</td><td><b>SDTI</b></td><td>شرم دريمز للاستثمار السياحي</td><td><b>2.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>87.11</td><td>2026-11-10</td><td>17,526,655</td></tr>
+<tr><td>61</td><td><b>ACTF</b></td><td>أكت فاينانشال</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>2.30</td><td>2026-11-10</td><td>24,671,880</td></tr>
+<tr><td>62</td><td><b>ADIB</b></td><td>مصرف أبوظبي الإسلامي - مصر</td><td><b>1.5</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>50.44</td><td>2026-11-10</td><td>75,242,600</td></tr>
+<tr><td>63</td><td><b>AFMC</b></td><td>مطاحن ومخابز الإسكندرية</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>150.13</td><td>2026-11-10</td><td>16,904,245</td></tr>
+<tr><td>64</td><td><b>AIFI</b></td><td>أطلس للاستثمار والصناعات الغذائية</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>2.35</td><td>2026-11-10</td><td>11,424,700</td></tr>
+<tr><td>65</td><td><b>AMES</b></td><td>الإسكندرية للخدمات الطبية (المركز الطبي الجديد)</td><td><b>1.5</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>47.60</td><td>2026-11-10</td><td>54,600,320</td></tr>
+<tr><td>66</td><td><b>AMII</b></td><td>العربية للصناعات المعدنية والاستثمارات الصناعية</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>9.80</td><td>2026-11-10</td><td>24,094,800</td></tr>
+<tr><td>67</td><td><b>CANA</b></td><td>بنك قناة السويس</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>48.75</td><td>2026-11-10</td><td>14,903,575</td></tr>
+<tr><td>68</td><td><b>EFIH</b></td><td>إي فاينانس</td><td><b>1.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>24.72</td><td>2026-11-10</td><td>56,821,145</td></tr>
+<tr><td>69</td><td><b>EGAL</b></td><td>مصر للألومنيوم</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>321.01</td><td>2026-11-10</td><td>71,824,100</td></tr>
+<tr><td>70</td><td><b>GBCO</b></td><td>جي بي كورب</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>23.49</td><td>2026-11-10</td><td>107,478,105</td></tr>
+<tr><td>71</td><td><b>ICFC</b></td><td>الدولية للأسمدة والكيماويات</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>26.50</td><td>2026-11-10</td><td>18,883,305</td></tr>
+<tr><td>72</td><td><b>INFI</b></td><td>الإسماعيلية الوطنية للصناعات الغذائية</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>126.70</td><td>2026-11-10</td><td>15,505,360</td></tr>
+<tr><td>73</td><td><b>ISPH</b></td><td>ابن سينا فارما</td><td><b>1.5</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>10.60</td><td>2026-11-10</td><td>45,291,385</td></tr>
+<tr><td>74</td><td><b>OFH</b></td><td>أو بي المالية القابضة</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>0.79</td><td>2026-11-10</td><td>24,441,145</td></tr>
+<tr><td>75</td><td><b>ORAS</b></td><td>أوراسكوم كونستراكشون</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>815.15</td><td>2026-11-10</td><td>155,861,480</td></tr>
+<tr><td>76</td><td><b>POUL</b></td><td>القاهرة للدواجن</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>10.29</td><td>2026-11-10</td><td>45,219,670</td></tr>
+<tr><td>77</td><td><b>SIPC</b></td><td>سبأ الدولية للأدوية</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>5.49</td><td>2026-11-10</td><td>41,166,330</td></tr>
+<tr><td>78</td><td><b>SVCE</b></td><td>جنوب الوادي للأسمنت</td><td><b>1.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>9.45</td><td>2026-11-10</td><td>52,947,080</td></tr>
+<tr><td>79</td><td><b>SWDY</b></td><td>السويدي إلكتريك</td><td><b>1.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>121.94</td><td>2026-11-10</td><td>51,423,000</td></tr>
+<tr><td>80</td><td><b>TMGH</b></td><td>طلعت مصطفى</td><td><b>1.5</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>86.00</td><td>2026-11-10</td><td>213,471,240</td></tr>
+<tr><td>81</td><td><b>ABUK</b></td><td>أبو قير للأسمدة</td><td><b>1.0</b></td><td></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>74.26</td><td>2026-11-10</td><td>84,995,200</td></tr>
+<tr><td>82</td><td><b>AIH</b></td><td>أرابيا إنفستمنتس هولدنج</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>0.81</td><td>2026-11-10</td><td>31,644,666</td></tr>
+<tr><td>83</td><td><b>AMOC</b></td><td>أموك (الإسكندرية للزيوت المعدنية)</td><td><b>1.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-green">صافي شراء داخلي</span></td><td></td><td>13.01</td><td>2026-11-10</td><td>112,402,600</td></tr>
+<tr><td>84</td><td><b>CIRA</b></td><td>سيرا للتعليم</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>38.53</td><td>2026-11-10</td><td>13,379,950</td></tr>
+<tr><td>85</td><td><b>DSCW</b></td><td>دايس للملابس الجاهزة</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.59</td><td>2026-11-10</td><td>13,372,125</td></tr>
+<tr><td>86</td><td><b>DTPP</b></td><td>دلتا للطباعة والتغليف</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>58.98</td><td>2026-11-10</td><td>26,574,400</td></tr>
+<tr><td>87</td><td><b>EGCH</b></td><td>كيما (الصناعات الكيماوية المصرية)</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>11.01</td><td>2026-11-10</td><td>46,606,580</td></tr>
+<tr><td>88</td><td><b>ELEC</b></td><td>الكابلات الكهربائية المصرية</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.77</td><td>2026-11-10</td><td>33,094,360</td></tr>
+<tr><td>89</td><td><b>ETRS</b></td><td>إيجيترانس</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>11.20</td><td>2026-11-10</td><td>11,340,955</td></tr>
+<tr><td>90</td><td><b>GIHD</b></td><td>الغربية الإسلامية للتنمية العمرانية</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>54.57</td><td>2026-11-10</td><td>12,626,240</td></tr>
+<tr><td>91</td><td><b>GPIM</b></td><td>جي بي آي للنمو العمراني</td><td><b>1.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>1.72</td><td>2026-11-10</td><td>23,463,155</td></tr>
+<tr><td>92</td><td><b>HDBK</b></td><td>بنك التعمير والإسكان</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>102.81</td><td>2026-11-10</td><td>20,825,500</td></tr>
+<tr><td>93</td><td><b>KABO</b></td><td>النصر للملابس والمنسوجات (كابو)</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.37</td><td>2026-11-10</td><td>17,656,520</td></tr>
+<tr><td>94</td><td><b>MBEG</b></td><td>إم بي للهندسة والمقاولات</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>5.67</td><td>2026-11-10</td><td>18,466,320</td></tr>
+<tr><td>95</td><td><b>MBSC</b></td><td>مصر بني سويف للأسمنت</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>341.99</td><td>2026-11-10</td><td>61,270,710</td></tr>
+<tr><td>96</td><td><b>MFPC</b></td><td>موبكو للأسمدة</td><td><b>1.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>38.10</td><td>2026-11-10</td><td>53,485,695</td></tr>
+<tr><td>97</td><td><b>MPCO</b></td><td>المنصورة للدواجن</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>2.21</td><td>2026-11-10</td><td>80,604,915</td></tr>
+<tr><td>98</td><td><b>ORHD</b></td><td>أوراسكوم للتنمية مصر</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>10.51</td><td>2026-11-10</td><td>111,070,320</td></tr>
+<tr><td>99</td><td><b>QNBE</b></td><td>بنك قطر الوطني مصر</td><td><b>1.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>55.88</td><td>2026-11-10</td><td>19,785,375</td></tr>
+<tr><td>100</td><td><b>VLMRA</b></td><td>فالمور القابضة</td><td><b>1.0</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-yellow">تعاملات داخليين مختلطة — لا إشارة</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>25.10</td><td>2026-11-10</td><td>39,034,305</td></tr>
+<tr><td>101</td><td><b>BONY</b></td><td>بنيان للتنمية والتجارة</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>4.47</td><td>2026-11-10</td><td>26,869,740</td></tr>
+<tr><td>102</td><td><b>CERA</b></td><td>سيراميكا ريماس</td><td><b>0.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>1.17</td><td>2026-11-10</td><td>84,248,025</td></tr>
+<tr><td>103</td><td><b>COMI</b></td><td>البنك التجاري الدولي (CIB)</td><td><b>0.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>131.00</td><td>2026-11-10</td><td>454,656,780</td></tr>
+<tr><td>104</td><td><b>EAST</b></td><td>الشرقية للدخان (إيسترن كومباني)</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>33.60</td><td>2026-11-10</td><td>36,364,585</td></tr>
+<tr><td>105</td><td><b>EGTS</b></td><td>المصرية للمنتجعات السياحية</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>13.94</td><td>2026-11-10</td><td>19,574,200</td></tr>
+<tr><td>106</td><td><b>EXPA</b></td><td>البنك المصري لتنمية الصادرات</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>14.72</td><td>2026-11-10</td><td>20,668,805</td></tr>
+<tr><td>107</td><td><b>GTWL</b></td><td>جولدن تكس للأصواف</td><td><b>0.5</b></td><td><span class="badge badge-red">⛔ فيتو</span></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>139.49</td><td>2026-11-10</td><td>177,757,325</td></tr>
+<tr><td>108</td><td><b>HBCO</b></td><td>هيبكو للاستثمارات التجارية والتنمية العقارية</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>10.18</td><td>2026-11-10</td><td>22,945,250</td></tr>
+<tr><td>109</td><td><b>KORA</b></td><td>كورا للطاقة</td><td><b>0.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>2.14</td><td>2026-11-10</td><td>321,345,315</td></tr>
+<tr><td>110</td><td><b>MCQE</b></td><td>مصر للأسمنت قنا</td><td><b>0.5</b></td><td></td><td><span class="badge badge-yellow">تعاملات داخليين مختلطة — لا إشارة</span></td><td></td><td>184.00</td><td>2026-11-10</td><td>50,247,550</td></tr>
+<tr><td>111</td><td><b>NCCW</b></td><td>النصر للأعمال المدنية</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>6.03</td><td>2026-11-10</td><td>18,275,740</td></tr>
+<tr><td>112</td><td><b>OCDI</b></td><td>سوديك (السادس من أكتوبر للتنمية)</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>26.39</td><td>2026-11-10</td><td>32,955,915</td></tr>
+<tr><td>113</td><td><b>OLFI</b></td><td>عبور لاند</td><td><b>0.5</b></td><td></td><td><span class="badge badge-red">صافي بيع داخلي</span></td><td></td><td>21.01</td><td>2026-11-10</td><td>9,643,620</td></tr>
+<tr><td>114</td><td><b>ORWE</b></td><td>النساجون الشرقيون</td><td><b>0.5</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>26.23</td><td>2026-11-10</td><td>29,580,755</td></tr>
+<tr><td>115</td><td><b>ADRI</b></td><td>العربية للتنمية والاستثمار العقاري</td><td><b>0.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>12.95</td><td>2026-11-10</td><td>35,815,500</td></tr>
+<tr><td>116</td><td><b>ETEL</b></td><td>المصرية للاتصالات</td><td><b>0.0</b></td><td></td><td><span class="badge badge-grey">لا تعاملات داخليين مُفصح عنها</span></td><td></td><td>135.00</td><td>2026-11-10</td><td>197,013,725</td></tr>
+<tr><td>117</td><td><b>INEG</b></td><td>المجموعة الهندسية المتكاملة</td><td><b>0.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>0.60</td><td>2026-11-10</td><td>19,681,362</td></tr>
+<tr><td>118</td><td><b>PRDC</b></td><td>بايونيرز بروبرتيز للتنمية العمرانية</td><td><b>0.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td></td><td>7.06</td><td>2026-11-10</td><td>17,603,350</td></tr>
+<tr><td>119</td><td><b>TWSA</b></td><td>تواصوا للتخصيم</td><td><b>0.0</b></td><td></td><td><span class="badge badge-grey">غير مشمول ببيانات الداخليين</span></td><td><span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>6.92</td><td>2026-11-10</td><td>15,557,730</td></tr>
+  </table>
+  <p class="note">علامة «لا توصيات بأمر الدكتور» تتبع قاعدة الدكتور الثابتة (كل البنوك عدا ADIB + شركات التمويل/الإقراض الربوي) وفق تصنيف القطاعات في بيانات الماسح؛ تصحيح تصنيف VLMRA (ڤالمور القابضة — ليست شركة إقراض) موثّق وما زال بانتظار قرار الدكتور، فبقيت العلامة عليها كما هي في باقي مخرجات النظام حتى يقرر.</p>
 
   <h2>✅ الأسهم المطابقة للنمط الآن (5)</h2>
   <div class="cards">
@@ -189,131 +317,6 @@
 <tr><td><b>VLMRA</b></td><td>فالمور القابضة <span class="badge badge-yellow">لا توصيات بأمر الدكتور</span></td><td>1.0</td><td>• قفزة حجم 3.29× متوسط 20 جلسة (2026-11-03) مع تقدّم سعري ضعيف (تغيّر اليوم -2.51٪ · ظل علوي 0.0٪ من مدى اليوم)</td><td>25.10</td><td>2026-11-10</td></tr>
 <tr><td><b>GTWL</b></td><td>جولدن تكس للأصواف</td><td>0.5</td><td>• قفزة حجم 4.26× متوسط 20 جلسة (2026-11-02) مع تقدّم سعري ضعيف (تغيّر اليوم +5.31٪ · ظل علوي 52.9٪ من مدى اليوم)</td><td>139.49</td><td>2026-11-10</td></tr>
   </table>
-
-  <h2>📋 الترتيب الكامل — كل الأسهم المسجّلة (119)</h2>
-  <table>
-    <tr><th>#</th><th>السهم</th><th>الشركة</th><th>النقاط /5</th><th>الحالة</th><th>الداخليون</th><th>قاعدة الدكتور</th><th>آخر إغلاق (ج)</th><th>قيمة تداول وسيطة (ج)</th></tr>
-<tr><td>1</td><td><b>IEEC</b></td><td>المشروعات الصناعية والهندسية</td><td><b>4.0</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td>—</td><td></td><td>0.79</td><td>28,810,152</td></tr>
-<tr><td>2</td><td><b>PHAR</b></td><td>إيبيكو للأدوية</td><td><b>4.0</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td>—</td><td></td><td>110.50</td><td>52,465,510</td></tr>
-<tr><td>3</td><td><b>OIH</b></td><td>أوراسكوم للاستثمار القابضة</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td>—</td><td></td><td>1.78</td><td>43,665,035</td></tr>
-<tr><td>4</td><td><b>RMDA</b></td><td>راميدا للأدوية</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td>بيع صافٍ</td><td></td><td>5.65</td><td>28,486,640</td></tr>
-<tr><td>5</td><td><b>UEGC</b></td><td>الصعيد العامة للمقاولات والاستثمار العقاري</td><td><b>3.5</b></td><td><span class="badge badge-green">مطابق للنمط</span></td><td>—</td><td></td><td>1.57</td><td>28,507,160</td></tr>
-<tr><td>6</td><td><b>ALCN</b></td><td>الإسكندرية لتداول الحاويات والبضائع</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>33.00</td><td>13,184,900</td></tr>
-<tr><td>7</td><td><b>ASPI</b></td><td>أسباير كابيتال القابضة</td><td><b>3.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>0.35</td><td>18,020,399</td></tr>
-<tr><td>8</td><td><b>ATQA</b></td><td>مصر الوطنية للصلب (عتاقة)</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>10.28</td><td>48,186,090</td></tr>
-<tr><td>9</td><td><b>BTFH</b></td><td>بلتون القابضة</td><td><b>3.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>2.45</td><td>94,942,530</td></tr>
-<tr><td>10</td><td><b>CRST</b></td><td>كريست مارك للمقاولات والتطوير العقاري</td><td><b>3.0</b></td><td></td><td>بيع صافٍ</td><td></td><td>3.13</td><td>246,699,360</td></tr>
-<tr><td>11</td><td><b>DAPH</b></td><td>التنمية والاستشارات الهندسية</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>90.18</td><td>23,738,000</td></tr>
-<tr><td>12</td><td><b>EMFD</b></td><td>إعمار مصر للتنمية</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>12.60</td><td>40,930,905</td></tr>
-<tr><td>13</td><td><b>GGCC</b></td><td>الجيزة العامة للمقاولات والاستثمار العقاري</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>0.59</td><td>14,034,835</td></tr>
-<tr><td>14</td><td><b>JUFO</b></td><td>جهينة للصناعات الغذائية</td><td><b>3.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>مختلط</td><td></td><td>24.95</td><td>17,453,000</td></tr>
-<tr><td>15</td><td><b>PHDC</b></td><td>بالم هيلز للتعمير</td><td><b>3.0</b></td><td></td><td>بيع صافٍ</td><td></td><td>12.14</td><td>85,475,945</td></tr>
-<tr><td>16</td><td><b>SKPC</b></td><td>سيدي كرير للبتروكيماويات</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>15.21</td><td>49,552,000</td></tr>
-<tr><td>17</td><td><b>SPMD</b></td><td>سبيد ميديكال</td><td><b>3.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>0.36</td><td>9,514,694</td></tr>
-<tr><td>18</td><td><b>TAQA</b></td><td>طاقة عربية</td><td><b>3.0</b></td><td></td><td>—</td><td></td><td>15.00</td><td>24,083,940</td></tr>
-<tr><td>19</td><td><b>VALU</b></td><td>يو للتمويل الاستهلاكي (فاليو)</td><td><b>3.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>10.07</td><td>20,326,540</td></tr>
-<tr><td>20</td><td><b>AALR</b></td><td>العامة لاستصلاح الأراضي والتنمية والتعمير</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>248.23</td><td>6,883,410</td></tr>
-<tr><td>21</td><td><b>AMER</b></td><td>مجموعة عامر القابضة</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>4.62</td><td>50,896,100</td></tr>
-<tr><td>22</td><td><b>BIOC</b></td><td>جلاكسو سميثكلاين</td><td><b>2.5</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>384.76</td><td>103,603,260</td></tr>
-<tr><td>23</td><td><b>COPR</b></td><td>كوبر للاستثمار التجاري والتنمية العقارية</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>0.44</td><td>14,121,290</td></tr>
-<tr><td>24</td><td><b>HELI</b></td><td>مصر الجديدة للإسكان والتعمير</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>7.00</td><td>66,486,390</td></tr>
-<tr><td>25</td><td><b>HRHO</b></td><td>إي إف جي القابضة (هيرميس)</td><td><b>2.5</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>25.61</td><td>56,909,500</td></tr>
-<tr><td>26</td><td><b>ISMQ</b></td><td>الحديد والصلب للمناجم والمحاجر</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>7.59</td><td>14,568,300</td></tr>
-<tr><td>27</td><td><b>KRDI</b></td><td>نهر الخير للتنمية والاستثمار الزراعي</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>0.36</td><td>27,289,133</td></tr>
-<tr><td>28</td><td><b>LUTS</b></td><td>لوتس للتنمية والاستثمار الزراعي</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>0.78</td><td>60,365,586</td></tr>
-<tr><td>29</td><td><b>MASR</b></td><td>مدينة مصر للإسكان والتعمير</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>7.05</td><td>40,937,470</td></tr>
-<tr><td>30</td><td><b>MCRO</b></td><td>ماكرو جروب للمستحضرات الطبية</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>1.42</td><td>46,546,650</td></tr>
-<tr><td>31</td><td><b>MPCI</b></td><td>ممفيس للأدوية</td><td><b>2.5</b></td><td></td><td>بيع صافٍ</td><td></td><td>341.05</td><td>93,780,000</td></tr>
-<tr><td>32</td><td><b>MTIE</b></td><td>إم إم جروب للصناعة والتجارة العالمية</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>7.50</td><td>15,702,730</td></tr>
-<tr><td>33</td><td><b>NIPH</b></td><td>النيل للأدوية</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>306.00</td><td>121,092,050</td></tr>
-<tr><td>34</td><td><b>RUBX</b></td><td>روبكس للبلاستيك</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>14.05</td><td>66,947,960</td></tr>
-<tr><td>35</td><td><b>SCEM</b></td><td>أسمنت سيناء</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>98.85</td><td>36,274,995</td></tr>
-<tr><td>36</td><td><b>TALM</b></td><td>تعليم لخدمات الإدارة</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>20.81</td><td>19,937,235</td></tr>
-<tr><td>37</td><td><b>TYCN</b></td><td>تايكون القابضة للاستثمارات المالية</td><td><b>2.5</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>14.05</td><td>3,229,915</td></tr>
-<tr><td>38</td><td><b>ZMID</b></td><td>زهراء المعادي للاستثمار والتعمير</td><td><b>2.5</b></td><td></td><td>—</td><td></td><td>7.15</td><td>76,448,345</td></tr>
-<tr><td>39</td><td><b>ACAMD</b></td><td>العربية لإدارة وتطوير الأصول</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>2.05</td><td>44,078,640</td></tr>
-<tr><td>40</td><td><b>AJWA</b></td><td>أجواء للصناعات الغذائية</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>267.01</td><td>28,479,655</td></tr>
-<tr><td>41</td><td><b>AMIA</b></td><td>الملتقى العربي للاستثمارات</td><td><b>2.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>17.99</td><td>11,567,815</td></tr>
-<tr><td>42</td><td><b>ARAB</b></td><td>المطورون العرب القابضة</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>0.26</td><td>91,732,035</td></tr>
-<tr><td>43</td><td><b>ARCC</b></td><td>العربية للأسمنت</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>70.00</td><td>24,822,150</td></tr>
-<tr><td>44</td><td><b>CAED</b></td><td>القاهرة للخدمات التعليمية</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>108.00</td><td>9,098,865</td></tr>
-<tr><td>45</td><td><b>CCAP</b></td><td>القلعة للاستثمارات المالية</td><td><b>2.0</b></td><td></td><td>شراء صافٍ</td><td>لا توصيات بأمر الدكتور</td><td>6.10</td><td>430,657,840</td></tr>
-<tr><td>46</td><td><b>CLHO</b></td><td>مستشفى كليوباترا</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>بيع صافٍ</td><td></td><td>14.87</td><td>28,379,910</td></tr>
-<tr><td>47</td><td><b>EFIC</b></td><td>المالية والصناعية المصرية</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>172.80</td><td>22,795,770</td></tr>
-<tr><td>48</td><td><b>EFID</b></td><td>إيديتا للصناعات الغذائية</td><td><b>2.0</b></td><td></td><td>شراء صافٍ</td><td></td><td>20.15</td><td>35,369,950</td></tr>
-<tr><td>49</td><td><b>ELSH</b></td><td>الشمس للإسكان والتعمير</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>11.45</td><td>15,236,665</td></tr>
-<tr><td>50</td><td><b>ENGC</b></td><td>الصناعات الهندسية المعمارية للإنشاء والتعمير (إيكون)</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>41.01</td><td>8,340,430</td></tr>
-<tr><td>51</td><td><b>FWRY</b></td><td>فوري</td><td><b>2.0</b></td><td></td><td>شراء صافٍ</td><td>لا توصيات بأمر الدكتور</td><td>18.28</td><td>106,202,280</td></tr>
-<tr><td>52</td><td><b>KZPC</b></td><td>كفر الزيات للمبيدات</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>14.20</td><td>6,197,700</td></tr>
-<tr><td>53</td><td><b>LCSW</b></td><td>ليسيكو مصر</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>39.40</td><td>21,209,325</td></tr>
-<tr><td>54</td><td><b>MAAL</b></td><td>مرسيليا المصرية الخليجية للاستثمار العقاري</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>7.13</td><td>11,342,640</td></tr>
-<tr><td>55</td><td><b>MEPA</b></td><td>العبوات الطبية</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>1.47</td><td>8,601,300</td></tr>
-<tr><td>56</td><td><b>MICH</b></td><td>مصر لصناعة الكيماويات</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>بيع صافٍ</td><td></td><td>45.12</td><td>6,309,505</td></tr>
-<tr><td>57</td><td><b>MPRC</b></td><td>مدينة الإنتاج الإعلامي</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>38.95</td><td>14,141,800</td></tr>
-<tr><td>58</td><td><b>PRCL</b></td><td>العامة لمنتجات الخزف والصيني (شيني)</td><td><b>2.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>22.40</td><td>11,289,310</td></tr>
-<tr><td>59</td><td><b>RAYA</b></td><td>راية القابضة للاستثمارات المالية</td><td><b>2.0</b></td><td></td><td>بيع صافٍ</td><td>لا توصيات بأمر الدكتور</td><td>6.18</td><td>20,302,995</td></tr>
-<tr><td>60</td><td><b>SDTI</b></td><td>شرم دريمز للاستثمار السياحي</td><td><b>2.0</b></td><td></td><td>—</td><td></td><td>87.11</td><td>17,526,655</td></tr>
-<tr><td>61</td><td><b>ACTF</b></td><td>أكت فاينانشال</td><td><b>1.5</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>2.30</td><td>24,671,880</td></tr>
-<tr><td>62</td><td><b>ADIB</b></td><td>مصرف أبوظبي الإسلامي - مصر</td><td><b>1.5</b></td><td></td><td>شراء صافٍ</td><td></td><td>50.44</td><td>75,242,600</td></tr>
-<tr><td>63</td><td><b>AFMC</b></td><td>مطاحن ومخابز الإسكندرية</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>150.13</td><td>16,904,245</td></tr>
-<tr><td>64</td><td><b>AIFI</b></td><td>أطلس للاستثمار والصناعات الغذائية</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>2.35</td><td>11,424,700</td></tr>
-<tr><td>65</td><td><b>AMES</b></td><td>الإسكندرية للخدمات الطبية (المركز الطبي الجديد)</td><td><b>1.5</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>47.60</td><td>54,600,320</td></tr>
-<tr><td>66</td><td><b>AMII</b></td><td>العربية للصناعات المعدنية والاستثمارات الصناعية</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>9.80</td><td>24,094,800</td></tr>
-<tr><td>67</td><td><b>CANA</b></td><td>بنك قناة السويس</td><td><b>1.5</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>48.75</td><td>14,903,575</td></tr>
-<tr><td>68</td><td><b>EFIH</b></td><td>إي فاينانس</td><td><b>1.5</b></td><td></td><td>بيع صافٍ</td><td>لا توصيات بأمر الدكتور</td><td>24.72</td><td>56,821,145</td></tr>
-<tr><td>69</td><td><b>EGAL</b></td><td>مصر للألومنيوم</td><td><b>1.5</b></td><td></td><td>لا تعاملات</td><td></td><td>321.01</td><td>71,824,100</td></tr>
-<tr><td>70</td><td><b>GBCO</b></td><td>جي بي كورب</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>23.49</td><td>107,478,105</td></tr>
-<tr><td>71</td><td><b>ICFC</b></td><td>الدولية للأسمدة والكيماويات</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>26.50</td><td>18,883,305</td></tr>
-<tr><td>72</td><td><b>INFI</b></td><td>الإسماعيلية الوطنية للصناعات الغذائية</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>126.70</td><td>15,505,360</td></tr>
-<tr><td>73</td><td><b>ISPH</b></td><td>ابن سينا فارما</td><td><b>1.5</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>شراء صافٍ</td><td></td><td>10.60</td><td>45,291,385</td></tr>
-<tr><td>74</td><td><b>OFH</b></td><td>أو بي المالية القابضة</td><td><b>1.5</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>0.79</td><td>24,441,145</td></tr>
-<tr><td>75</td><td><b>ORAS</b></td><td>أوراسكوم كونستراكشون</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>815.15</td><td>155,861,480</td></tr>
-<tr><td>76</td><td><b>POUL</b></td><td>القاهرة للدواجن</td><td><b>1.5</b></td><td></td><td>لا تعاملات</td><td></td><td>10.29</td><td>45,219,670</td></tr>
-<tr><td>77</td><td><b>SIPC</b></td><td>سبأ الدولية للأدوية</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>5.49</td><td>41,166,330</td></tr>
-<tr><td>78</td><td><b>SVCE</b></td><td>جنوب الوادي للأسمنت</td><td><b>1.5</b></td><td></td><td>—</td><td></td><td>9.45</td><td>52,947,080</td></tr>
-<tr><td>79</td><td><b>SWDY</b></td><td>السويدي إلكتريك</td><td><b>1.5</b></td><td></td><td>بيع صافٍ</td><td></td><td>121.94</td><td>51,423,000</td></tr>
-<tr><td>80</td><td><b>TMGH</b></td><td>طلعت مصطفى</td><td><b>1.5</b></td><td></td><td>شراء صافٍ</td><td></td><td>86.00</td><td>213,471,240</td></tr>
-<tr><td>81</td><td><b>ABUK</b></td><td>أبو قير للأسمدة</td><td><b>1.0</b></td><td></td><td>شراء صافٍ</td><td></td><td>74.26</td><td>84,995,200</td></tr>
-<tr><td>82</td><td><b>AIH</b></td><td>أرابيا إنفستمنتس هولدنج</td><td><b>1.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>0.81</td><td>31,644,666</td></tr>
-<tr><td>83</td><td><b>AMOC</b></td><td>أموك (الإسكندرية للزيوت المعدنية)</td><td><b>1.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>شراء صافٍ</td><td></td><td>13.01</td><td>112,402,600</td></tr>
-<tr><td>84</td><td><b>CIRA</b></td><td>سيرا للتعليم</td><td><b>1.0</b></td><td></td><td>لا تعاملات</td><td></td><td>38.53</td><td>13,379,950</td></tr>
-<tr><td>85</td><td><b>DSCW</b></td><td>دايس للملابس الجاهزة</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>1.59</td><td>13,372,125</td></tr>
-<tr><td>86</td><td><b>DTPP</b></td><td>دلتا للطباعة والتغليف</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>58.98</td><td>26,574,400</td></tr>
-<tr><td>87</td><td><b>EGCH</b></td><td>كيما (الصناعات الكيماوية المصرية)</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>11.01</td><td>46,606,580</td></tr>
-<tr><td>88</td><td><b>ELEC</b></td><td>الكابلات الكهربائية المصرية</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>1.77</td><td>33,094,360</td></tr>
-<tr><td>89</td><td><b>ETRS</b></td><td>إيجيترانس</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>11.20</td><td>11,340,955</td></tr>
-<tr><td>90</td><td><b>GIHD</b></td><td>الغربية الإسلامية للتنمية العمرانية</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>54.57</td><td>12,626,240</td></tr>
-<tr><td>91</td><td><b>GPIM</b></td><td>جي بي آي للنمو العمراني</td><td><b>1.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>1.72</td><td>23,463,155</td></tr>
-<tr><td>92</td><td><b>HDBK</b></td><td>بنك التعمير والإسكان</td><td><b>1.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>102.81</td><td>20,825,500</td></tr>
-<tr><td>93</td><td><b>KABO</b></td><td>النصر للملابس والمنسوجات (كابو)</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>7.37</td><td>17,656,520</td></tr>
-<tr><td>94</td><td><b>MBEG</b></td><td>إم بي للهندسة والمقاولات</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>5.67</td><td>18,466,320</td></tr>
-<tr><td>95</td><td><b>MBSC</b></td><td>مصر بني سويف للأسمنت</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>341.99</td><td>61,270,710</td></tr>
-<tr><td>96</td><td><b>MFPC</b></td><td>موبكو للأسمدة</td><td><b>1.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>لا تعاملات</td><td></td><td>38.10</td><td>53,485,695</td></tr>
-<tr><td>97</td><td><b>MPCO</b></td><td>المنصورة للدواجن</td><td><b>1.0</b></td><td></td><td>—</td><td></td><td>2.21</td><td>80,604,915</td></tr>
-<tr><td>98</td><td><b>ORHD</b></td><td>أوراسكوم للتنمية مصر</td><td><b>1.0</b></td><td></td><td>لا تعاملات</td><td></td><td>10.51</td><td>111,070,320</td></tr>
-<tr><td>99</td><td><b>QNBE</b></td><td>بنك قطر الوطني مصر</td><td><b>1.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>55.88</td><td>19,785,375</td></tr>
-<tr><td>100</td><td><b>VLMRA</b></td><td>فالمور القابضة</td><td><b>1.0</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>مختلط</td><td>لا توصيات بأمر الدكتور</td><td>25.10</td><td>39,034,305</td></tr>
-<tr><td>101</td><td><b>BONY</b></td><td>بنيان للتنمية والتجارة</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>4.47</td><td>26,869,740</td></tr>
-<tr><td>102</td><td><b>CERA</b></td><td>سيراميكا ريماس</td><td><b>0.5</b></td><td></td><td>بيع صافٍ</td><td></td><td>1.17</td><td>84,248,025</td></tr>
-<tr><td>103</td><td><b>COMI</b></td><td>البنك التجاري الدولي (CIB)</td><td><b>0.5</b></td><td></td><td>بيع صافٍ</td><td>لا توصيات بأمر الدكتور</td><td>131.00</td><td>454,656,780</td></tr>
-<tr><td>104</td><td><b>EAST</b></td><td>الشرقية للدخان (إيسترن كومباني)</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>33.60</td><td>36,364,585</td></tr>
-<tr><td>105</td><td><b>EGTS</b></td><td>المصرية للمنتجعات السياحية</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>13.94</td><td>19,574,200</td></tr>
-<tr><td>106</td><td><b>EXPA</b></td><td>البنك المصري لتنمية الصادرات</td><td><b>0.5</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>14.72</td><td>20,668,805</td></tr>
-<tr><td>107</td><td><b>GTWL</b></td><td>جولدن تكس للأصواف</td><td><b>0.5</b></td><td><span class="badge badge-red">مستبعد بالفيتو</span></td><td>—</td><td></td><td>139.49</td><td>177,757,325</td></tr>
-<tr><td>108</td><td><b>HBCO</b></td><td>هيبكو للاستثمارات التجارية والتنمية العقارية</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>10.18</td><td>22,945,250</td></tr>
-<tr><td>109</td><td><b>KORA</b></td><td>كورا للطاقة</td><td><b>0.5</b></td><td></td><td>بيع صافٍ</td><td></td><td>2.14</td><td>321,345,315</td></tr>
-<tr><td>110</td><td><b>MCQE</b></td><td>مصر للأسمنت قنا</td><td><b>0.5</b></td><td></td><td>مختلط</td><td></td><td>184.00</td><td>50,247,550</td></tr>
-<tr><td>111</td><td><b>NCCW</b></td><td>النصر للأعمال المدنية</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>6.03</td><td>18,275,740</td></tr>
-<tr><td>112</td><td><b>OCDI</b></td><td>سوديك (السادس من أكتوبر للتنمية)</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>26.39</td><td>32,955,915</td></tr>
-<tr><td>113</td><td><b>OLFI</b></td><td>عبور لاند</td><td><b>0.5</b></td><td></td><td>بيع صافٍ</td><td></td><td>21.01</td><td>9,643,620</td></tr>
-<tr><td>114</td><td><b>ORWE</b></td><td>النساجون الشرقيون</td><td><b>0.5</b></td><td></td><td>—</td><td></td><td>26.23</td><td>29,580,755</td></tr>
-<tr><td>115</td><td><b>ADRI</b></td><td>العربية للتنمية والاستثمار العقاري</td><td><b>0.0</b></td><td></td><td>—</td><td></td><td>12.95</td><td>35,815,500</td></tr>
-<tr><td>116</td><td><b>ETEL</b></td><td>المصرية للاتصالات</td><td><b>0.0</b></td><td></td><td>لا تعاملات</td><td></td><td>135.00</td><td>197,013,725</td></tr>
-<tr><td>117</td><td><b>INEG</b></td><td>المجموعة الهندسية المتكاملة</td><td><b>0.0</b></td><td></td><td>—</td><td></td><td>0.60</td><td>19,681,362</td></tr>
-<tr><td>118</td><td><b>PRDC</b></td><td>بايونيرز بروبرتيز للتنمية العمرانية</td><td><b>0.0</b></td><td></td><td>—</td><td></td><td>7.06</td><td>17,603,350</td></tr>
-<tr><td>119</td><td><b>TWSA</b></td><td>تواصوا للتخصيم</td><td><b>0.0</b></td><td></td><td>—</td><td>لا توصيات بأمر الدكتور</td><td>6.92</td><td>15,557,730</td></tr>
-  </table>
-  <p class="note">علامة «لا توصيات بأمر الدكتور» تتبع قاعدة الدكتور الثابتة (كل البنوك عدا ADIB + شركات التمويل/الإقراض الربوي) وفق تصنيف القطاعات في بيانات الماسح؛ تصحيح تصنيف VLMRA (ڤالمور القابضة — ليست شركة إقراض) موثّق وما زال بانتظار قرار الدكتور، فبقيت العلامة عليها كما هي في باقي مخرجات النظام حتى يقرر.</p>
 
   <footer>
     <ul>
